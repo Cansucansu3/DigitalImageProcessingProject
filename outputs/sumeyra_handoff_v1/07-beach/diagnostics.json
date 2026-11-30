@@ -1,0 +1,64 @@
+{
+  "pair": "07-beach",
+  "width": 586,
+  "height": 600,
+  "identical_control": false,
+  "otsu_threshold_lab": 8.3267822265625,
+  "final_threshold_lab": 10.0,
+  "detected_pixels": 40459,
+  "detected_percentage": 11.507110352673493,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": 0.738726146549709,
+      "dy": -0.0029383694882767486,
+      "response": 0.9607425268385146
+    },
+    {
+      "region": "top_left",
+      "dx": 0.7746993483922324,
+      "dy": 0.016493792205068303,
+      "response": 0.9670030266655816
+    },
+    {
+      "region": "top_right",
+      "dx": 0.7219446190979397,
+      "dy": -0.01994155845548562,
+      "response": 0.9386482677459717
+    },
+    {
+      "region": "bottom_left",
+      "dx": 0.7894725345166478,
+      "dy": -0.014801984989304628,
+      "response": 0.9463511535644531
+    },
+    {
+      "region": "bottom_right",
+      "dx": 0.7635923771179591,
+      "dy": 0.014140015708704823,
+      "response": 0.964305279413859
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.02672135294703924,
+  "source_a": "data/pairs/07-beach/image_a.png",
+  "source_b": "data/pairs/07-beach/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "c1e3c4a437d9470797d79db67e6c932c044905aa2e742a501aab840eabcd0b66"
+}

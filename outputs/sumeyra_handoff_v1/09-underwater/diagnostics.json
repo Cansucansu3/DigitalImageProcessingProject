@@ -1,0 +1,64 @@
+{
+  "pair": "09-underwater",
+  "width": 788,
+  "height": 446,
+  "identical_control": false,
+  "otsu_threshold_lab": 39.172035217285156,
+  "final_threshold_lab": 45.04784049987793,
+  "detected_pixels": 34565,
+  "detected_percentage": 9.83502538071066,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": 0.01551298527056133,
+      "dy": -0.13477771722634202,
+      "response": 0.7397686148749457
+    },
+    {
+      "region": "top_left",
+      "dx": 0.05472158700735008,
+      "dy": 0.3788351713327529,
+      "response": 0.6915453806559245
+    },
+    {
+      "region": "top_right",
+      "dx": -0.0022612831413084677,
+      "dy": 0.35449152382815896,
+      "response": 0.9296079255845812
+    },
+    {
+      "region": "bottom_left",
+      "dx": -0.02835983323402047,
+      "dy": 0.33424090191148537,
+      "response": 0.8409034636603462
+    },
+    {
+      "region": "bottom_right",
+      "dx": -0.007861258113507574,
+      "dy": 0.3820514023595507,
+      "response": 0.779926092698839
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.12037392454991667,
+  "source_a": "data/pairs/09-underwater/image_a.png",
+  "source_b": "data/pairs/09-underwater/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "ee4e427f20cef6da53032bc81430ede6feb0e872d1c6d93804c0784c45129403"
+}

@@ -1,0 +1,64 @@
+{
+  "pair": "02-park",
+  "width": 410,
+  "height": 256,
+  "identical_control": false,
+  "otsu_threshold_lab": 35.861976623535156,
+  "final_threshold_lab": 41.241273117065425,
+  "detected_pixels": 6709,
+  "detected_percentage": 6.391958841463414,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": 0.08675680898144833,
+      "dy": 1.4344137905252694,
+      "response": 0.5896876567491779
+    },
+    {
+      "region": "top_left",
+      "dx": -0.1120113090124022,
+      "dy": 1.7373414855550564,
+      "response": 0.36941895151027926
+    },
+    {
+      "region": "top_right",
+      "dx": 0.1072897202756593,
+      "dy": 1.3642101908388682,
+      "response": 0.916558727691019
+    },
+    {
+      "region": "bottom_left",
+      "dx": 0.0029627324904168972,
+      "dy": 1.3912152717318165,
+      "response": 0.9595254343003035
+    },
+    {
+      "region": "bottom_right",
+      "dx": 0.23269249241769785,
+      "dy": 1.4536522869207005,
+      "response": 0.5863206204440858
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.11020226149463463,
+  "source_a": "data/pairs/02-park/image_a.png",
+  "source_b": "data/pairs/02-park/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "bd535fc50a80a41962097241775de211316075758ce03731f07a52c4abc0c0c2"
+}

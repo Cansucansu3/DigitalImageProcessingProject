@@ -1,0 +1,33 @@
+{
+  "pair": "01-bird-identical",
+  "width": 288,
+  "height": 321,
+  "identical_control": true,
+  "otsu_threshold_lab": 0.0,
+  "final_threshold_lab": 10.0,
+  "detected_pixels": 0,
+  "detected_percentage": 0.0,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.02672135294703924,
+  "source_a": "data/pairs/01-bird/image_a.png",
+  "source_b": "data/pairs/01-bird/image_a.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "dfc8b5e498a19b5f35286ff659807f1dbc86f7c0902d4be0c437d9a2a9cad34f"
+}

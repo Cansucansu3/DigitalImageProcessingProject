@@ -1,0 +1,50 @@
+# Local environments, caches and scratch data
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+work/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Local experiment archive and duplicate bundles
+archive/experiments/
+*.zip
+
+# Secrets and machine-specific credentials
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+settings.local.json
+.git-credentials
+
+# Only the source/crop images and selected handoff are versioned
+data/*
+!data/.gitkeep
+!data/raw/
+!data/pairs/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/*.png
+data/pairs/*.tmp
+outputs/*
+!outputs/final_masks/
+!outputs/final_overlays/
+!outputs/sumeyra_handoff_v1/
+!outputs/all_masks_preview.png

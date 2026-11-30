@@ -1,0 +1,55 @@
+{
+  "source": "03-mountain-forest.png",
+  "method": "manual",
+  "coordinates": {
+    "A": [
+      3,
+      3,
+      318,
+      477
+    ],
+    "B": [
+      322,
+      3,
+      637,
+      477
+    ]
+  },
+  "width": 315,
+  "height": 474,
+  "warnings": [
+    "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+  ],
+  "alignment_signals": [
+    {
+      "region": "whole",
+      "dx": -9.30570121393626,
+      "dy": -10.31692274267263,
+      "response": 0.6141856891910235
+    },
+    {
+      "region": "top_left",
+      "dx": -25.51377985192792,
+      "dy": -14.964030430683835,
+      "response": 0.3692333165804545
+    },
+    {
+      "region": "top_right",
+      "dx": -6.639853530682899,
+      "dy": -9.334279756001706,
+      "response": 0.6015351965030035
+    },
+    {
+      "region": "bottom_left",
+      "dx": -10.484271843080009,
+      "dy": -12.52244753126621,
+      "response": 0.7220735011498133
+    },
+    {
+      "region": "bottom_right",
+      "dx": -10.162402243911671,
+      "dy": -10.074360176087737,
+      "response": 0.580576342344284
+    }
+  ]
+}

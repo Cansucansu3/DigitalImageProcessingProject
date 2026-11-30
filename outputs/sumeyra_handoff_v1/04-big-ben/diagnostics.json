@@ -1,0 +1,64 @@
+{
+  "pair": "04-big-ben",
+  "width": 732,
+  "height": 938,
+  "identical_control": false,
+  "otsu_threshold_lab": 31.82250213623047,
+  "final_threshold_lab": 36.595877456665036,
+  "detected_pixels": 1499,
+  "detected_percentage": 0.21831707970685216,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": -0.15710440091538658,
+      "dy": 0.0003698561653777688,
+      "response": 0.8798099347008599
+    },
+    {
+      "region": "top_left",
+      "dx": 0.2673594074761638,
+      "dy": 0.025299064234673097,
+      "response": 0.8524048410203722
+    },
+    {
+      "region": "top_right",
+      "dx": 0.37374683478955717,
+      "dy": -0.023337016936352484,
+      "response": 0.5597518949720595
+    },
+    {
+      "region": "bottom_left",
+      "dx": 0.3427231956570722,
+      "dy": -0.024033671612301077,
+      "response": 0.8874637625800239
+    },
+    {
+      "region": "bottom_right",
+      "dx": 0.3875944265428757,
+      "dy": 0.020499711390073116,
+      "response": 0.864889049106174
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.09778913579261432,
+  "source_a": "data/pairs/04-big-ben/image_a.png",
+  "source_b": "data/pairs/04-big-ben/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "4f76ea549e4d3b5092c99e9324f368d9fdbceb73a962e2f1c3175d07c6fc37d1"
+}

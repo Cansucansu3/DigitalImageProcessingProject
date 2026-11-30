@@ -1,0 +1,55 @@
+{
+  "source": "08-dollhouse-duplicate.png",
+  "method": "manual",
+  "coordinates": {
+    "A": [
+      0,
+      0,
+      564,
+      322
+    ],
+    "B": [
+      0,
+      324,
+      564,
+      646
+    ]
+  },
+  "width": 564,
+  "height": 322,
+  "warnings": [
+    "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+  ],
+  "alignment_signals": [
+    {
+      "region": "whole",
+      "dx": -0.5396244500504395,
+      "dy": -1.4721896849694929,
+      "response": 0.5925914750668247
+    },
+    {
+      "region": "top_left",
+      "dx": -0.5312870002286729,
+      "dy": -1.4491852487340537,
+      "response": 0.6633033601998956
+    },
+    {
+      "region": "top_right",
+      "dx": -0.45647429605020307,
+      "dy": -1.447039297843233,
+      "response": 0.6429441727401461
+    },
+    {
+      "region": "bottom_left",
+      "dx": -0.699903739690285,
+      "dy": -1.5753372504086656,
+      "response": 0.5984796360032876
+    },
+    {
+      "region": "bottom_right",
+      "dx": -0.588526907587152,
+      "dy": -1.5430438283106156,
+      "response": 0.4795993860039364
+    }
+  ]
+}

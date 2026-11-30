@@ -1,0 +1,64 @@
+{
+  "pair": "01-bird",
+  "width": 288,
+  "height": 321,
+  "identical_control": false,
+  "otsu_threshold_lab": 24.733009338378906,
+  "final_threshold_lab": 28.44296073913574,
+  "detected_pixels": 2002,
+  "detected_percentage": 2.1655417099342333,
+  "alignment_warnings": [],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": 0.9243841476598504,
+      "dy": -0.008171834677739298,
+      "response": 0.8843366491451184
+    },
+    {
+      "region": "top_left",
+      "dx": 1.1241484291683008,
+      "dy": 0.033263676337611514,
+      "response": 0.8299002687136332
+    },
+    {
+      "region": "top_right",
+      "dx": 0.9060493969012384,
+      "dy": 0.09488752999958194,
+      "response": 0.949079221404261
+    },
+    {
+      "region": "bottom_left",
+      "dx": 0.9571947510765284,
+      "dy": 0.0022887917740206376,
+      "response": 0.8951660046361601
+    },
+    {
+      "region": "bottom_right",
+      "dx": 0.816873003725533,
+      "dy": -0.05181859290941304,
+      "response": 0.5416356392194541
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.07600343927692262,
+  "source_a": "data/pairs/01-bird/image_a.png",
+  "source_b": "data/pairs/01-bird/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "1407a9f55a6a28b5ef6c8f9f61cb2e76ac76d98cf602f0c157244f85ba5e2e13"
+}

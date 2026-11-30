@@ -1,0 +1,66 @@
+{
+  "pair": "06-dollhouse",
+  "width": 564,
+  "height": 322,
+  "identical_control": false,
+  "otsu_threshold_lab": 19.3359375,
+  "final_threshold_lab": 22.236328125,
+  "detected_pixels": 18113,
+  "detected_percentage": 9.973679573587066,
+  "alignment_warnings": [
+    "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+  ],
+  "config": {
+    "color_space": "CIELAB",
+    "channel_weights_L_a_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_match": "max of both directed nearest Euclidean LAB distances",
+    "radius_pixels": 1,
+    "threshold_method": "Otsu",
+    "otsu_multiplier": 1.15,
+    "minimum_threshold_lab": 10.0,
+    "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+    "status": "Preliminary results without Naz's preprocessing"
+  },
+  "crop_alignment_signals": [
+    {
+      "region": "whole",
+      "dx": -0.5396244498088549,
+      "dy": -1.472189716250881,
+      "response": 0.5925914683623242
+    },
+    {
+      "region": "top_left",
+      "dx": -0.53128701593036,
+      "dy": -1.4491852641742327,
+      "response": 0.663303346136797
+    },
+    {
+      "region": "top_right",
+      "dx": -0.45647435153287574,
+      "dy": -1.447039310302145,
+      "response": 0.6429441526266446
+    },
+    {
+      "region": "bottom_left",
+      "dx": -0.6999037506914192,
+      "dy": -1.575337273023564,
+      "response": 0.5984796576702709
+    },
+    {
+      "region": "bottom_right",
+      "dx": -0.5885268956739367,
+      "dy": -1.54304378156516,
+      "response": 0.479599385431601
+    }
+  ],
+  "combined_map_normalization_divisor_lab": 374.2325480232846,
+  "combined_map_threshold": 0.05941847720743003,
+  "source_a": "data/pairs/06-dollhouse/image_a.png",
+  "source_b": "data/pairs/06-dollhouse/image_b.png",
+  "verified_against_sensitivity_configuration": "r1_m1p15_min10",
+  "binary_mask_sha256": "07e0af7c9ca4249d3e6e764c2d8e86b2212760179a8d72daf82b34209e50c278"
+}

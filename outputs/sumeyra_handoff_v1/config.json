@@ -1,0 +1,15 @@
+{
+  "color_space": "CIELAB",
+  "channel_weights_L_a_b": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "local_match": "max of both directed nearest Euclidean LAB distances",
+  "radius_pixels": 1,
+  "threshold_method": "Otsu",
+  "otsu_multiplier": 1.15,
+  "minimum_threshold_lab": 10.0,
+  "threshold_rule": "distance > max(minimum_threshold_lab, otsu_multiplier * otsu_threshold_lab)",
+  "status": "Preliminary results without Naz's preprocessing"
+}
