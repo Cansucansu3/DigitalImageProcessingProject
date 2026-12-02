@@ -3,5 +3,6 @@ opencv-python-headless
 scipy
 scikit-image
 matplotlib
+pillow
 pytest
 

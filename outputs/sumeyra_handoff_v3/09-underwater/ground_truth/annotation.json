@@ -1,0 +1,159 @@
+{
+  "schema": 2,
+  "pair_id": "09-underwater",
+  "width": 788,
+  "height": 446,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "db0011ef970b412de3353991d899da1cd6ffc36e0466c69115ec431ae57678ff",
+    "43f3b941bcce93cce72f47765ceb09c0ef95f6839aceb5dc1bf410c8b7782fb4",
+    "b9c118c088b79a574b33ad87c783288fb917b339c7674e7c5b1b863e6502587d"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          96,
+          11
+        ],
+        [
+          220,
+          117
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          201,
+          175
+        ],
+        [
+          362,
+          287
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          226,
+          331
+        ],
+        [
+          375,
+          426
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-05",
+      "radius": 5,
+      "points": [
+        [
+          465,
+          338
+        ],
+        [
+          586,
+          435
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-06",
+      "radius": 5,
+      "points": [
+        [
+          604,
+          261
+        ],
+        [
+          743,
+          391
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-07",
+      "radius": 5,
+      "points": [
+        [
+          168,
+          413
+        ],
+        [
+          210,
+          432
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-08",
+      "radius": 5,
+      "points": [
+        [
+          592,
+          25
+        ],
+        [
+          658,
+          49
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-09",
+      "radius": 5,
+      "points": [
+        [
+          369,
+          16
+        ],
+        [
+          435,
+          65
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-05",
+    "difference-06",
+    "difference-07",
+    "difference-08",
+    "difference-09"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "72b30b6301a74ee0b684bec0ccdc0647e0d174c2ad5d9924a548d161d89930d8",
+    "ignore.png": "72b30b6301a74ee0b684bec0ccdc0647e0d174c2ad5d9924a548d161d89930d8"
+  }
+}

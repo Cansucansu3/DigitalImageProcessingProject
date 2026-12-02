@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "pair_id": "01-bird",
+  "width": 288,
+  "height": 321,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "1d2e4163f97d09818d63a4de69eaafdf4925262c1937682fe31c7e5280a0dbc8",
+    "0df5cc2be4b9c1aa90ec17771e6612f6a9e252dc68158ec49d7f87d97e354e27",
+    "72686d67764918feed0c9392918d470afdceb3709d58d6e620d848e153c5c105"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          260,
+          215
+        ],
+        [
+          210,
+          250
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          32,
+          112
+        ],
+        [
+          47,
+          184
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          125,
+          239
+        ],
+        [
+          146,
+          251
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-04",
+      "radius": 5,
+      "points": [
+        [
+          106,
+          84
+        ],
+        [
+          122,
+          133
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-05",
+      "radius": 5,
+      "points": [
+        [
+          109,
+          16
+        ],
+        [
+          168,
+          44
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-04",
+    "difference-05"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "dfc8b5e498a19b5f35286ff659807f1dbc86f7c0902d4be0c437d9a2a9cad34f",
+    "ignore.png": "dfc8b5e498a19b5f35286ff659807f1dbc86f7c0902d4be0c437d9a2a9cad34f"
+  }
+}

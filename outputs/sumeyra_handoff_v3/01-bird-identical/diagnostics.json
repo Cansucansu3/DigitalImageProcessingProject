@@ -1,0 +1,73 @@
+{
+  "pair": "01-bird-identical",
+  "status": "provisional_development_only",
+  "configuration": {
+    "configuration": "R166",
+    "radius": 3,
+    "lightness": 0.5,
+    "a_weight": 1.0,
+    "b_weight": 1.0,
+    "multiplier": 1.15,
+    "minimum_lab": 16.25
+  },
+  "otsu_threshold_lab": 0.0,
+  "final_threshold_lab": 16.25,
+  "marked_pixels": 0,
+  "valid_pixels": 92448,
+  "manual_box_count": 0,
+  "preprocessing": {
+    "coordinate_reference": "image_a",
+    "coordinate_convention": "zero-based (x,y) pixel centers",
+    "source_a_width_height": [
+      288,
+      321
+    ],
+    "source_b_width_height": [
+      288,
+      321
+    ],
+    "transform_moving_to_reference": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "transform_reference_to_moving": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alignment_method": "identical",
+    "alignment_attempts": [],
+    "inlier_ratio": 0.0,
+    "warp_interpolation": "OpenCV INTER_LINEAR; only pixels with full source support are valid",
+    "brightness": "Naz LAB-L mean/std match over valid overlap; float LAB",
+    "spatial_filter": "none",
+    "source_image_a": "data/pairs/01-bird/image_a.png",
+    "source_image_b": "data/pairs/01-bird/image_a.png",
+    "crop_alignment_warnings": []
+  }
+}

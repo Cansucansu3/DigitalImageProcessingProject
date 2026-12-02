@@ -40,6 +40,9 @@ data/*
 !data/raw/
 !data/pairs/
 !data/dataset_manifest.json
+!data/annotations/
+!data/independent_test/
+.annotation-*/
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/*.png
@@ -54,4 +57,10 @@ outputs/*
 !outputs/sumeyra_handoff_v2/
 !outputs/all_masks_preview_v2.png
 !outputs/preprocessing_comparison.png
+!outputs/final_masks_v3/
+!outputs/final_overlays_v3/
+!outputs/sumeyra_handoff_v3/
+!outputs/all_masks_preview_v3.png
+!outputs/v2_vs_v3_comparison.png
 .integration-*/
+.integration-v3-*/

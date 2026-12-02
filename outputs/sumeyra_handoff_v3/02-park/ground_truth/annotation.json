@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "pair_id": "02-park",
+  "width": 410,
+  "height": 256,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "119cab5245a1dcd3354f84c3dc7fdb036e8def7aac9ee6f35a1f4e0e1b108c1d",
+    "3014af5ebc5f40dc1618e15b4e50d66ab4cff96ec79fc63daa650840d9dbb053",
+    "3d76e20fe1316f22bbdfe98e37a27ed78c6b8f6facaa5d4702264257add65512"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          28,
+          41
+        ],
+        [
+          112,
+          80
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          324,
+          2
+        ],
+        [
+          370,
+          32
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          239,
+          128
+        ],
+        [
+          183,
+          178
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-04",
+      "radius": 5,
+      "points": [
+        [
+          353,
+          183
+        ],
+        [
+          394,
+          217
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-05",
+      "radius": 5,
+      "points": [
+        [
+          51,
+          213
+        ],
+        [
+          90,
+          238
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-04",
+    "difference-05"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "2daea13e4a9aea64d00ff8a31827eec523f449f6573a6f9eaeabee620037d546",
+    "ignore.png": "2daea13e4a9aea64d00ff8a31827eec523f449f6573a6f9eaeabee620037d546"
+  }
+}

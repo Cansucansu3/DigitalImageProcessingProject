@@ -1,0 +1,20 @@
+{
+  "schema": 2,
+  "pair_id": "01-bird-identical",
+  "width": 288,
+  "height": 321,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "verified_control",
+  "reference_sha256": [
+    "1d2e4163f97d09818d63a4de69eaafdf4925262c1937682fe31c7e5280a0dbc8",
+    "1d2e4163f97d09818d63a4de69eaafdf4925262c1937682fe31c7e5280a0dbc8",
+    "f149663f6bd87111d9fd1e462772ffef4eb4178bb10549d80e017b5854c5739a"
+  ],
+  "actions": [],
+  "region_ids": [],
+  "mask_sha256": {
+    "ground_truth.png": "dfc8b5e498a19b5f35286ff659807f1dbc86f7c0902d4be0c437d9a2a9cad34f",
+    "ignore.png": "dfc8b5e498a19b5f35286ff659807f1dbc86f7c0902d4be0c437d9a2a9cad34f"
+  }
+}

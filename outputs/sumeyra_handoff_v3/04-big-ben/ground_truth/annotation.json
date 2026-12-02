@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "pair_id": "04-big-ben",
+  "width": 732,
+  "height": 938,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "fc9b241d9ca5c2454ab1ef438028dec3a784b3abab9d4b992a4ca279f0a219af",
+    "e24285468e187a3abea3a80ce59c4da7289380c5418abb80a82b8453585eea6b",
+    "1df4fe15e0143a7570fe0df9f99e696d69b282ecc9a82fc9f4f23f1eee1b91ad"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          190,
+          101
+        ],
+        [
+          238,
+          154
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          250,
+          496
+        ],
+        [
+          277,
+          528
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          392,
+          610
+        ],
+        [
+          430,
+          630
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-04",
+      "radius": 5,
+      "points": [
+        [
+          494,
+          637
+        ],
+        [
+          522,
+          676
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-05",
+      "radius": 5,
+      "points": [
+        [
+          698,
+          608
+        ],
+        [
+          728,
+          685
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-04",
+    "difference-05"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "365e6d125aba5d5eee87e0c53bdbe32363371b835986b7d6469f98f740e430e4",
+    "ignore.png": "365e6d125aba5d5eee87e0c53bdbe32363371b835986b7d6469f98f740e430e4"
+  }
+}

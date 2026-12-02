@@ -3,6 +3,27 @@
 This branch adds the V2 preprocessing handoff. The published V1 artifacts and
 the earlier detector and evaluation tools remain available.
 
+## Provisional V3 R166
+
+The cached Naz BGR preprocessing remains the reference for V3.
+R166 uses LAB weights `(0.5, 1.0, 1.0)`, symmetric matching radius `3`, an
+Otsu multiplier of `1.15`, and a floor of `16.25` LAB units. The same
+configuration applies to every pair. To regenerate the package, run
+`python -m integration.release_v3 --output-dir PATH` with a fresh destination.
+For preprocessed BGR arrays, call
+`difference_detection.lab_v3.detect_lab_v3(a, b, valid_overlap=overlap)`.
+
+- [Sümeyra's V3 handoff](outputs/sumeyra_handoff_v3/README.md) includes the
+  annotated pairs, exact configuration, overlap, maps, transforms, and
+  measured development comparisons.
+- [Final masks](outputs/final_masks_v3/), [overlays](outputs/final_overlays_v3/),
+  [curated preview](outputs/all_masks_preview_v3.png), and
+  [V2 vs V3 comparison](outputs/v2_vs_v3_comparison.png) are available.
+
+R166 detected 44 of 45 annotated development regions and left 300 unsupported
+fragments, versus 45 regions and 3,927 fragments for V2. This provisional
+release has no independent final test evidence. V1 and V2 remain available.
+
 ## Run the integration
 
 Install `requirements.txt` in a local virtual environment, then run from
@@ -89,6 +110,94 @@ unbiased performance benchmark. Keep independent evaluation data separate.
 - The feature branch contains no manual ground truth. The identical control is
   verified by using the same source twice. Marked-pixel counts are descriptive
   and no accuracy metrics were calculated.
+
+## Phase 2 manual annotation and evaluation
+
+From this checkout with the project environment active, run:
+
+```powershell
+python tools/annotate_ground_truth.py
+python -m evaluation.phase2 --check
+```
+
+The annotation app opens Bird, Park, Big Ben, Harbor, Dollhouse, Beach,
+Underwater and the read-only identical control. It loads the saved
+preprocessed A and aligned B from the V2 handoff. Both panels use the
+original Image A grid. Gray marks unsupported warp borders. The overlay
+shows only manual difference marks (red) and ignore marks (blue).
+
+1. In default **Box** mode, click and drag a tight rectangle on Image A.
+   Each new box receives a unique ID. For intentional grouping, enter the
+   shared **Region ID** and enable **Group boxes** while drawing its parts.
+   Turn it off when starting the next independent difference. In **Polygon**
+   mode click vertices, then press Enter or **Finish polygon**.
+   Use **Brush** for fine detail and **Eraser** on the selected layer and region.
+2. For an addition visible only in B, mark its corresponding location on A.
+   For a moved object, mark its old and new footprints with the same ID.
+3. Use the **ignore** layer for genuinely ambiguous pixels. Scroll to zoom,
+   right or middle drag to pan both views, and use **Fit** to reset.
+4. Use **Save draft** to pause and **Mark complete** only after reviewing the
+   whole pair. **Next** and **Previous** navigate; the header shows progress.
+
+The app saves original-resolution `ground_truth.png`, `ignore.png` and
+`annotation.json` under `data/annotations/<pair>/`. Masks are single-channel
+uint8 PNGs with values 0 and 255. Rectangles are stored as drawing actions
+and stay out of `ground_truth.png`. A box-only pair therefore has an empty
+pixel ground-truth PNG and a nonempty region annotation in JSON. Any pair
+with genuine-difference boxes is eligible only for region metrics. Box
+marks on the ignore layer still exclude their pixels from scoring.
+Metadata stores original-pixel drawing
+actions, region IDs, completion status and fingerprints of both input images,
+their overlap mask, and the exported masks. Drafts are excluded from scoring.
+The identical-pair ground truth is verified from identical source pixels.
+It is excluded from development selection and reported separately in evaluation.
+
+After manual annotation, run `python -m evaluation.phase2`. It compares V2,
+V3, and symmetric radius-one LAB Otsu at multiplier 1 and no floor.
+The reports include per-image and aggregate region precision, recall, F1,
+missed IDs and false-positive region counts. Pixel precision, recall, F1,
+and IoU are reported only for polygon/brush-only pairs and the separate
+identical control. Invalid overlap
+and manual ignore pixels are excluded from the confusion counts and all
+region measures. Manual ignore marks affect evaluation only. The detector
+and Otsu still use the entire geometrically valid overlap. Undefined
+region recall is left blank. Both-empty pixel masks score precision, recall,
+F1 and IoU of 1. With empty truth and nonempty prediction, recall is 1 and
+F1 and IoU are 0. Empty prediction against nonempty truth has precision 0.
+
+An 8-connected valid prediction fragment is assigned to at most one region,
+using greatest overlap among regions covering at least 10% of that fragment.
+Ties use region ID order. A box is hit when assigned fragments jointly cover
+at least 8 pixels and 1% of its valid area by default. Override with
+`--box-min-pixels` and `--box-min-fraction`. An exact
+polygon/brush region requires the union of its assigned fragments to cover
+at least one pixel and 10% of its valid area. Several assigned fragments
+count as one hit, including disjoint marks sharing an ID. Unassigned
+fragments and fragments assigned to a missed region count as false positives.
+Region precision is hits divided by hits plus false-positive fragments.
+These counts are evaluation diagnostics. No production masks are altered.
+Optional external proposal scoring uses one-to-one matching at IoU ≥ 0.25.
+
+Once **all seven** manual annotations have been saved and verified, run
+`python -m evaluation.phase2_optimize`. It uses the saved V2 preprocessing
+cache and a 400-setting grid. It reuses each radius/lightness map and valid
+Otsu cutoff for all 25 multiplier/floor combinations. The radius grid is
+0, 1, 2, 3; lightness weights are 0.25, 0.5, 0.75, 1.0; a and b stay at 1.0.
+Multipliers are 0.9, 1.0, 1.15, 1.3, 1.5; floors are 5, 7.5, 10, 12.5, 15 LAB.
+Leave-one-pair-out selection uses only the other pairs in each fold. The
+objective maximizes macro region F1 and breaks ties by region recall, then
+pixel IoU where exact annotations are available. Results go to
+`outputs/optimization/` as separate preliminary
+settings. The published V2 detector and artifacts stay fixed.
+
+All seven existing pairs are development data for this purpose, including
+the five curated showcase pairs. The showcase is not an unbiased benchmark.
+Reserve unseen pairs in `data/independent_test/pairs/<pair>/` for final
+testing. Supply Image A and its aligned Image B as `image_a.png` and
+`image_b.png`, and supply `valid_overlap.png` whenever the acquisition or
+registration leaves unsupported pixels. Use `--split independent` with
+the annotation and evaluation commands. Grid search never reads this split.
+Mountain Forest and Bakery remain in the challenging-case archive.
 
 ### Initial V2 visual review
 

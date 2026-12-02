@@ -1,0 +1,9 @@
+{
+  "configuration": "R166",
+  "radius": 3,
+  "lightness": 0.5,
+  "a_weight": 1.0,
+  "b_weight": 1.0,
+  "multiplier": 1.15,
+  "minimum_lab": 16.25
+}

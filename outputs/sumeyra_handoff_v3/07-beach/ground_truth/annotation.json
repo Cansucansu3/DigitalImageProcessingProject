@@ -1,0 +1,91 @@
+{
+  "schema": 2,
+  "pair_id": "07-beach",
+  "width": 586,
+  "height": 600,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "0b1feaed4402ce5b01151fc1c4fbdea7e097a60d84b7cf0d6b05da71ee5c4fcf",
+    "815f7aa47fc17e6db60a2d6c44c86fc702aaa689bb680365511b53e05395c9e0",
+    "d77fbbcae81c654e414883e0a5964d0f694e18b162f17a8bed84ab80406d2e15"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          359,
+          114
+        ],
+        [
+          404,
+          137
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          152,
+          300
+        ],
+        [
+          174,
+          317
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          242,
+          308
+        ],
+        [
+          268,
+          332
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-04",
+      "radius": 5,
+      "points": [
+        [
+          238,
+          371
+        ],
+        [
+          286,
+          399
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-04"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "c2baf8c6e4c1d7ce524a754c1d1b9cbeba2a36b556972458606e1587c6728fe8",
+    "ignore.png": "c2baf8c6e4c1d7ce524a754c1d1b9cbeba2a36b556972458606e1587c6728fe8"
+  }
+}

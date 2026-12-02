@@ -1,0 +1,74 @@
+{
+  "schema": 2,
+  "pair_id": "05-harbor",
+  "width": 338,
+  "height": 452,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "d7d8f512efc0dd5f85264bb305785cd204e612d8e704a827ac153b121daf76e5",
+    "3f627e34249eaf5517b5c83f6379f7117ea853d4c650ef05f1bcf49a482eb295",
+    "54b095d36b60557c9cc104a88314c20c09ccbcaf0844b29bb41278565f1580ba"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          2,
+          171
+        ],
+        [
+          70,
+          219
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          146,
+          127
+        ],
+        [
+          190,
+          157
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          62,
+          371
+        ],
+        [
+          81,
+          389
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "4ac9e9a878db4045c5ce633af6fad6502c327b8aa089661e9013effda81bc87d",
+    "ignore.png": "4ac9e9a878db4045c5ce633af6fad6502c327b8aa089661e9013effda81bc87d"
+  }
+}

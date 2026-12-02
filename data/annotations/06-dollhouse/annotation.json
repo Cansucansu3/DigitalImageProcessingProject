@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "pair_id": "06-dollhouse",
+  "width": 564,
+  "height": 322,
+  "reference": "image_a",
+  "coordinates": "zero-based integer (x,y) in original Image A",
+  "status": "complete",
+  "reference_sha256": [
+    "e3d3aa02b8333f5e668434f1f45c397c4be84f22d1b8ebe19bbb353869378ad5",
+    "977fbb9c7e57abd6f0df527365665ad1b848707e07b96e494b845471e6458e1c",
+    "79cd6ad14b5cb8b0927a094fe481a8808aaf9bee87fc8b463b9c010c12d4ad3e"
+  ],
+  "actions": [
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-01",
+      "radius": 5,
+      "points": [
+        [
+          24,
+          133
+        ],
+        [
+          123,
+          154
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-02",
+      "radius": 5,
+      "points": [
+        [
+          138,
+          108
+        ],
+        [
+          167,
+          128
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-03",
+      "radius": 5,
+      "points": [
+        [
+          210,
+          92
+        ],
+        [
+          244,
+          154
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-04",
+      "radius": 5,
+      "points": [
+        [
+          245,
+          74
+        ],
+        [
+          272,
+          132
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-05",
+      "radius": 5,
+      "points": [
+        [
+          322,
+          45
+        ],
+        [
+          359,
+          68
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-06",
+      "radius": 5,
+      "points": [
+        [
+          373,
+          49
+        ],
+        [
+          448,
+          85
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-07",
+      "radius": 5,
+      "points": [
+        [
+          390,
+          86
+        ],
+        [
+          417,
+          152
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-08",
+      "radius": 5,
+      "points": [
+        [
+          184,
+          211
+        ],
+        [
+          158,
+          251
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-09",
+      "radius": 5,
+      "points": [
+        [
+          107,
+          230
+        ],
+        [
+          141,
+          313
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-10",
+      "radius": 5,
+      "points": [
+        [
+          194,
+          256
+        ],
+        [
+          236,
+          270
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-11",
+      "radius": 5,
+      "points": [
+        [
+          386,
+          192
+        ],
+        [
+          417,
+          245
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-12",
+      "radius": 5,
+      "points": [
+        [
+          354,
+          164
+        ],
+        [
+          394,
+          187
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-13",
+      "radius": 5,
+      "points": [
+        [
+          507,
+          220
+        ],
+        [
+          558,
+          289
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-14",
+      "radius": 5,
+      "points": [
+        [
+          353,
+          227
+        ],
+        [
+          387,
+          280
+        ]
+      ]
+    },
+    {
+      "kind": "box",
+      "layer": "difference",
+      "region": "difference-15",
+      "radius": 5,
+      "points": [
+        [
+          413,
+          281
+        ],
+        [
+          461,
+          295
+        ]
+      ]
+    }
+  ],
+  "region_ids": [
+    "difference-01",
+    "difference-02",
+    "difference-03",
+    "difference-04",
+    "difference-05",
+    "difference-06",
+    "difference-07",
+    "difference-08",
+    "difference-09",
+    "difference-10",
+    "difference-11",
+    "difference-12",
+    "difference-13",
+    "difference-14",
+    "difference-15"
+  ],
+  "pixel_metrics_eligible": false,
+  "mask_sha256": {
+    "ground_truth.png": "85913b471c3f627b75eb8062203c2a9529db78453aa5c1cf957751dd81320919",
+    "ignore.png": "85913b471c3f627b75eb8062203c2a9529db78453aa5c1cf957751dd81320919"
+  }
+}
