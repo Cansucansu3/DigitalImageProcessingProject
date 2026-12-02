@@ -16,8 +16,12 @@ from typing import Tuple
 import cv2
 import numpy as np
 
-from image_preprocessing import load_images, preprocess_images, to_grayscale
-from level_manager import load_categories_and_levels
+if __package__:
+    from .image_preprocessing import load_images, preprocess_images, to_grayscale
+    from .level_manager import load_categories_and_levels
+else:
+    from image_preprocessing import load_images, preprocess_images, to_grayscale
+    from level_manager import load_categories_and_levels
 
 
 def generate_synthetic_pair() -> Tuple[np.ndarray, np.ndarray]:

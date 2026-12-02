@@ -39,6 +39,7 @@ data/*
 !data/.gitkeep
 !data/raw/
 !data/pairs/
+!data/dataset_manifest.json
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/*.png
@@ -48,3 +49,9 @@ outputs/*
 !outputs/final_overlays/
 !outputs/sumeyra_handoff_v1/
 !outputs/all_masks_preview.png
+!outputs/final_masks_v2/
+!outputs/final_overlays_v2/
+!outputs/sumeyra_handoff_v2/
+!outputs/all_masks_preview_v2.png
+!outputs/preprocessing_comparison.png
+.integration-*/

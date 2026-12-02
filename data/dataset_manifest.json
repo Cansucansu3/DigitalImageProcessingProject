@@ -1,0 +1,1112 @@
+{
+  "schema": 2,
+  "reference": "image_a",
+  "demonstration_note": "Curated after visual review; not an unbiased performance benchmark.",
+  "pairs": [
+    {
+      "pair": "01-bird",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/01-bird/image_a.png",
+      "image_b": "data/pairs/01-bird/image_b.png",
+      "source_width_height_a": [
+        288,
+        321
+      ],
+      "source_width_height_b": [
+        288,
+        321
+      ],
+      "raw_puzzle": "data/raw/01-bird.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "demonstration",
+      "main_preview": true,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/01-bird",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": 0.9243841476598504,
+          "dy": -0.008171834677739298,
+          "response": 0.8843366491451184
+        },
+        {
+          "region": "top_left",
+          "dx": 1.1241484291683008,
+          "dy": 0.033263676337611514,
+          "response": 0.8299002687136332
+        },
+        {
+          "region": "top_right",
+          "dx": 0.9060493969012384,
+          "dy": 0.09488752999958194,
+          "response": 0.949079221404261
+        },
+        {
+          "region": "bottom_left",
+          "dx": 0.9571947510765284,
+          "dy": 0.0022887917740206376,
+          "response": 0.8951660046361601
+        },
+        {
+          "region": "bottom_right",
+          "dx": 0.816873003725533,
+          "dy": -0.05181859290941304,
+          "response": 0.5416356392194541
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "02-park",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/02-park/image_a.png",
+      "image_b": "data/pairs/02-park/image_b.png",
+      "source_width_height_a": [
+        410,
+        256
+      ],
+      "source_width_height_b": [
+        410,
+        256
+      ],
+      "raw_puzzle": "data/raw/02-park.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "demonstration",
+      "main_preview": true,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/02-park",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": 0.08675680898144833,
+          "dy": 1.4344137905252694,
+          "response": 0.5896876567491779
+        },
+        {
+          "region": "top_left",
+          "dx": -0.1120113090124022,
+          "dy": 1.7373414855550564,
+          "response": 0.36941895151027926
+        },
+        {
+          "region": "top_right",
+          "dx": 0.1072897202756593,
+          "dy": 1.3642101908388682,
+          "response": 0.916558727691019
+        },
+        {
+          "region": "bottom_left",
+          "dx": 0.0029627324904168972,
+          "dy": 1.3912152717318165,
+          "response": 0.9595254343003035
+        },
+        {
+          "region": "bottom_right",
+          "dx": 0.23269249241769785,
+          "dy": 1.4536522869207005,
+          "response": 0.5863206204440858
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "03-mountain-forest",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/03-mountain-forest/image_a.png",
+      "image_b": "data/pairs/03-mountain-forest/image_b.png",
+      "source_width_height_a": [
+        315,
+        474
+      ],
+      "source_width_height_b": [
+        315,
+        474
+      ],
+      "raw_puzzle": "data/raw/03-mountain-forest.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "challenging",
+      "main_preview": false,
+      "handoff_included": false,
+      "review_reason": "Broad color and lighting differences. Intended edits need verification.",
+      "v2_artifacts": "archive/challenging_cases/03-mountain-forest",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [
+        "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+      ],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": -9.30570121393626,
+          "dy": -10.31692274267263,
+          "response": 0.6141856891910235
+        },
+        {
+          "region": "top_left",
+          "dx": -25.51377985192792,
+          "dy": -14.964030430683835,
+          "response": 0.3692333165804545
+        },
+        {
+          "region": "top_right",
+          "dx": -6.639853530682899,
+          "dy": -9.334279756001706,
+          "response": 0.6015351965030035
+        },
+        {
+          "region": "bottom_left",
+          "dx": -10.484271843080009,
+          "dy": -12.52244753126621,
+          "response": 0.7220735011498133
+        },
+        {
+          "region": "bottom_right",
+          "dx": -10.162402243911671,
+          "dy": -10.074360176087737,
+          "response": 0.580576342344284
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "04-big-ben",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/04-big-ben/image_a.png",
+      "image_b": "data/pairs/04-big-ben/image_b.png",
+      "source_width_height_a": [
+        732,
+        938
+      ],
+      "source_width_height_b": [
+        732,
+        938
+      ],
+      "raw_puzzle": "data/raw/04-big-ben.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "demonstration",
+      "main_preview": true,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/04-big-ben",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": -0.15710440091538658,
+          "dy": 0.0003698561653777688,
+          "response": 0.8798099347008599
+        },
+        {
+          "region": "top_left",
+          "dx": 0.2673594074761638,
+          "dy": 0.025299064234673097,
+          "response": 0.8524048410203722
+        },
+        {
+          "region": "top_right",
+          "dx": 0.37374683478955717,
+          "dy": -0.023337016936352484,
+          "response": 0.5597518949720595
+        },
+        {
+          "region": "bottom_left",
+          "dx": 0.3427231956570722,
+          "dy": -0.024033671612301077,
+          "response": 0.8874637625800239
+        },
+        {
+          "region": "bottom_right",
+          "dx": 0.3875944265428757,
+          "dy": 0.020499711390073116,
+          "response": 0.864889049106174
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "05-harbor",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/05-harbor/image_a.png",
+      "image_b": "data/pairs/05-harbor/image_b.png",
+      "source_width_height_a": [
+        338,
+        452
+      ],
+      "source_width_height_b": [
+        338,
+        452
+      ],
+      "raw_puzzle": "data/raw/05-harbor.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "demonstration",
+      "main_preview": true,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/05-harbor",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": -1.037891320301128,
+          "dy": 0.07417407267283238,
+          "response": 0.9225180529665064
+        },
+        {
+          "region": "top_left",
+          "dx": -1.0383759386146068,
+          "dy": 0.07819684804407245,
+          "response": 0.9419828128814697
+        },
+        {
+          "region": "top_right",
+          "dx": -1.0068894756268634,
+          "dy": 0.0004265616829997043,
+          "response": 0.8597290157940652
+        },
+        {
+          "region": "bottom_left",
+          "dx": -1.0339459330273826,
+          "dy": 0.1134763404258905,
+          "response": 0.9547573456057796
+        },
+        {
+          "region": "bottom_right",
+          "dx": -1.0366961599936246,
+          "dy": 0.10147380109762594,
+          "response": 0.9515475610450462
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "06-dollhouse",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/06-dollhouse/image_a.png",
+      "image_b": "data/pairs/06-dollhouse/image_b.png",
+      "source_width_height_a": [
+        564,
+        322
+      ],
+      "source_width_height_b": [
+        564,
+        322
+      ],
+      "raw_puzzle": "data/raw/06-dollhouse.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "development",
+      "main_preview": false,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/06-dollhouse",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [
+        "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+      ],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": -0.5396244498088549,
+          "dy": -1.472189716250881,
+          "response": 0.5925914683623242
+        },
+        {
+          "region": "top_left",
+          "dx": -0.53128701593036,
+          "dy": -1.4491852641742327,
+          "response": 0.663303346136797
+        },
+        {
+          "region": "top_right",
+          "dx": -0.45647435153287574,
+          "dy": -1.447039310302145,
+          "response": 0.6429441526266446
+        },
+        {
+          "region": "bottom_left",
+          "dx": -0.6999037506914192,
+          "dy": -1.575337273023564,
+          "response": 0.5984796576702709
+        },
+        {
+          "region": "bottom_right",
+          "dx": -0.5885268956739367,
+          "dy": -1.54304378156516,
+          "response": 0.479599385431601
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "07-beach",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/07-beach/image_a.png",
+      "image_b": "data/pairs/07-beach/image_b.png",
+      "source_width_height_a": [
+        586,
+        600
+      ],
+      "source_width_height_b": [
+        586,
+        600
+      ],
+      "raw_puzzle": "data/raw/07-beach.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "development",
+      "main_preview": false,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/07-beach",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": 0.738726146549709,
+          "dy": -0.0029383694882767486,
+          "response": 0.9607425268385146
+        },
+        {
+          "region": "top_left",
+          "dx": 0.7746993483922324,
+          "dy": 0.016493792205068303,
+          "response": 0.9670030266655816
+        },
+        {
+          "region": "top_right",
+          "dx": 0.7219446190979397,
+          "dy": -0.01994155845548562,
+          "response": 0.9386482677459717
+        },
+        {
+          "region": "bottom_left",
+          "dx": 0.7894725345166478,
+          "dy": -0.014801984989304628,
+          "response": 0.9463511535644531
+        },
+        {
+          "region": "bottom_right",
+          "dx": 0.7635923771179591,
+          "dy": 0.014140015708704823,
+          "response": 0.964305279413859
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "08-dollhouse-duplicate",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/08-dollhouse-duplicate/image_a.png",
+      "image_b": "data/pairs/08-dollhouse-duplicate/image_b.png",
+      "source_width_height_a": [
+        564,
+        322
+      ],
+      "source_width_height_b": [
+        564,
+        322
+      ],
+      "raw_puzzle": "data/raw/08-dollhouse-duplicate.png",
+      "duplicate_of": "06-dollhouse",
+      "identical_control": false,
+      "classification": "duplicate",
+      "main_preview": false,
+      "handoff_included": false,
+      "review_reason": null,
+      "v2_artifacts": null,
+      "run_candidate": false,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [
+        "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+      ],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": -0.5396244500504395,
+          "dy": -1.4721896849694929,
+          "response": 0.5925914750668247
+        },
+        {
+          "region": "top_left",
+          "dx": -0.5312870002286729,
+          "dy": -1.4491852487340537,
+          "response": 0.6633033601998956
+        },
+        {
+          "region": "top_right",
+          "dx": -0.45647429605020307,
+          "dy": -1.447039297843233,
+          "response": 0.6429441727401461
+        },
+        {
+          "region": "bottom_left",
+          "dx": -0.699903739690285,
+          "dy": -1.5753372504086656,
+          "response": 0.5984796360032876
+        },
+        {
+          "region": "bottom_right",
+          "dx": -0.588526907587152,
+          "dy": -1.5430438283106156,
+          "response": 0.4795993860039364
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "09-underwater",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/09-underwater/image_a.png",
+      "image_b": "data/pairs/09-underwater/image_b.png",
+      "source_width_height_a": [
+        788,
+        446
+      ],
+      "source_width_height_b": [
+        788,
+        446
+      ],
+      "raw_puzzle": "data/raw/09-underwater.png",
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "demonstration",
+      "main_preview": true,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/09-underwater",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": 0.01551298527056133,
+          "dy": -0.13477771722634202,
+          "response": 0.7397686148749457
+        },
+        {
+          "region": "top_left",
+          "dx": 0.05472158700735008,
+          "dy": 0.3788351713327529,
+          "response": 0.6915453806559245
+        },
+        {
+          "region": "top_right",
+          "dx": -0.0022612831413084677,
+          "dy": 0.35449152382815896,
+          "response": 0.9296079255845812
+        },
+        {
+          "region": "bottom_left",
+          "dx": -0.02835983323402047,
+          "dy": 0.33424090191148537,
+          "response": 0.8409034636603462
+        },
+        {
+          "region": "bottom_right",
+          "dx": -0.007861258113507574,
+          "dy": 0.3820514023595507,
+          "response": 0.779926092698839
+        }
+      ],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "naz-medium-level-01",
+      "owner": "Naz",
+      "stage": "raw_unprocessed",
+      "image_a": "dip_project/game_images/medium/level_01/img1.png",
+      "image_b": "dip_project/game_images/medium/level_01/img2.png",
+      "source_width_height_a": [
+        908,
+        462
+      ],
+      "source_width_height_b": [
+        909,
+        452
+      ],
+      "raw_puzzle": null,
+      "duplicate_of": null,
+      "identical_control": false,
+      "classification": "challenging",
+      "main_preview": false,
+      "handoff_included": false,
+      "review_reason": "Unequal framing and broad residual contours. Intended edits need verification.",
+      "v2_artifacts": "archive/challenging_cases/naz-medium-level-01",
+      "run_candidate": true,
+      "requires_unequal_input_registration": true,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [],
+      "annotation_status": "missing",
+      "annotation_path": null
+    },
+    {
+      "pair": "01-bird-identical",
+      "owner": "Seray",
+      "stage": "cropped_unprocessed",
+      "image_a": "data/pairs/01-bird/image_a.png",
+      "image_b": "data/pairs/01-bird/image_a.png",
+      "source_width_height_a": [
+        288,
+        321
+      ],
+      "source_width_height_b": [
+        288,
+        321
+      ],
+      "raw_puzzle": "data/raw/01-bird.png",
+      "duplicate_of": null,
+      "identical_control": true,
+      "classification": "control",
+      "main_preview": false,
+      "handoff_included": true,
+      "review_reason": null,
+      "v2_artifacts": "outputs/sumeyra_handoff_v2/01-bird-identical",
+      "run_candidate": true,
+      "requires_unequal_input_registration": false,
+      "crop_alignment_warnings": [],
+      "crop_alignment_signals": [
+        {
+          "region": "whole",
+          "dx": 0.9243841476598504,
+          "dy": -0.008171834677739298,
+          "response": 0.8843366491451184
+        },
+        {
+          "region": "top_left",
+          "dx": 1.1241484291683008,
+          "dy": 0.033263676337611514,
+          "response": 0.8299002687136332
+        },
+        {
+          "region": "top_right",
+          "dx": 0.9060493969012384,
+          "dy": 0.09488752999958194,
+          "response": 0.949079221404261
+        },
+        {
+          "region": "bottom_left",
+          "dx": 0.9571947510765284,
+          "dy": 0.0022887917740206376,
+          "response": 0.8951660046361601
+        },
+        {
+          "region": "bottom_right",
+          "dx": 0.816873003725533,
+          "dy": -0.05181859290941304,
+          "response": 0.5416356392194541
+        }
+      ],
+      "annotation_status": "verified_identical_source_by_design",
+      "annotation_path": null
+    }
+  ],
+  "assets": [
+    {
+      "path": "data/raw/01-bird.png",
+      "width": 600,
+      "height": 558,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "9a83d3d03448aa7dfb32a8e6ea08a38095d6734fab65b98941c7a5df5699fc14",
+      "decoded_sha256": "f763c0ac13ae8e15d02e74e3645906cadcb121a28411bef91eeb2c6cb9314b8b",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/02-park.png",
+      "width": 565,
+      "height": 737,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "e844dcde5802785de02e76d97403ed55976227c528e983da727a7eeb5c6c5b9a",
+      "decoded_sha256": "9aa6435b95ecc2cf7b0ff05a4a26fe2bb75b89b3c0ad90dce7ecc1595197f216",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/03-mountain-forest.png",
+      "width": 640,
+      "height": 480,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "2061555ad0f7e1e2e827475832a7944fd8e29d6316386ebe83f865956539d196",
+      "decoded_sha256": "0739eeba2453d1be481ad7e87db7dd0ab83f05b40c464dbcb04ec69544bc78b5",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/04-big-ben.png",
+      "width": 1500,
+      "height": 938,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "5947f9b9516cf53f8d4879f8351738f3c2221e9d24fc8b08109a4471d3617a07",
+      "decoded_sha256": "ad45c9c833c05883c9695dd5fe92a4da6862ae7475956d72de260f2e964e8fb3",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/05-harbor.png",
+      "width": 678,
+      "height": 452,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "f48cba819f9bff6c9d15f7f9f1de8fe82f9a4f6724be8592d2a805f62d9bb9fe",
+      "decoded_sha256": "661ed41a5067107fd0a700bf7a93f159689f68746ed930c79f215612b4803d5f",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/06-dollhouse.png",
+      "width": 564,
+      "height": 646,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "9090b35a55c43a2659dcd9af1583aae06c8765d9589e65fa0435b48a818075d0",
+      "decoded_sha256": "9cc0c508d5535d0661c4260ac1139c963f8faeffef9949b2332c0519245bdbc4",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/07-beach.png",
+      "width": 1200,
+      "height": 600,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "15066e8f2c82770029be0463a256771a7e2ce66f840b35ef5f15877eebcec7ba",
+      "decoded_sha256": "1c5a321579ea1ac522b1dbf6cc2a588143442ad5daaa57287352312d78d983ae",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/raw/08-dollhouse-duplicate.png",
+      "width": 564,
+      "height": 646,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "9090b35a55c43a2659dcd9af1583aae06c8765d9589e65fa0435b48a818075d0",
+      "decoded_sha256": "9cc0c508d5535d0661c4260ac1139c963f8faeffef9949b2332c0519245bdbc4",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": "data/raw/06-dollhouse.png",
+      "byte_duplicate_of": "data/raw/06-dollhouse.png"
+    },
+    {
+      "path": "data/raw/09-underwater.png",
+      "width": 788,
+      "height": 900,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "14d7b0a78e5aafcc1bd90bc546af7266a31dab5137c2172e29372e24ebdf2c06",
+      "decoded_sha256": "1012b1d9c74fe64c62af04eeffc62a8df3fdb75bb024f207644ca16f3c8e5c08",
+      "stage": "raw_composite",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/01-bird/image_a.png",
+      "width": 288,
+      "height": 321,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "1d2e4163f97d09818d63a4de69eaafdf4925262c1937682fe31c7e5280a0dbc8",
+      "decoded_sha256": "d1a96f36ad55c2493e4aaf3ffb6bee426c0bbc7ce6108a685a18bb6f3bc3dc07",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/01-bird/image_b.png",
+      "width": 288,
+      "height": 321,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "9af282411eb09c7c1e72b8377f6520e2ca838575a93595ddd52326c477034ef7",
+      "decoded_sha256": "ac6b1d07c488f2eef73bc6b286a9901db2be4a4dafb2c376bca0be81995d26ac",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/02-park/image_a.png",
+      "width": 410,
+      "height": 256,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "119cab5245a1dcd3354f84c3dc7fdb036e8def7aac9ee6f35a1f4e0e1b108c1d",
+      "decoded_sha256": "d2ba446c04ad12ee33b883d696346fe5632c26560c1c1b6f64719aafcc9cf1b5",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/02-park/image_b.png",
+      "width": 410,
+      "height": 256,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "abf882952ccc9aad9fcbcad7e9ae31fd1555929401b05be0f564e6a59c23cfcf",
+      "decoded_sha256": "aef74c0650da4d932fe5f827d1ee2274701e68b23c0351ea99bc5e8262ec9d97",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/03-mountain-forest/image_a.png",
+      "width": 315,
+      "height": 474,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "b2617e5df45e1d076595c8a128f58e58d9c447c7019e0388b2770029301cfe7a",
+      "decoded_sha256": "52201fc62fb0913db91fe66c23c482fad66f8afab41ecf327847dd29cafad155",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/03-mountain-forest/image_b.png",
+      "width": 315,
+      "height": 474,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "eb593b69f9985107929b568de6c1544814520cbc50ce4ff19470c1ddf8f2c9b7",
+      "decoded_sha256": "b0f04f84b6a8bea9445274a8417be6910741d41170b8fa963651362608b146fd",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/04-big-ben/image_a.png",
+      "width": 732,
+      "height": 938,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "fc9b241d9ca5c2454ab1ef438028dec3a784b3abab9d4b992a4ca279f0a219af",
+      "decoded_sha256": "86247e06cf6b75f28508631d938c210a5f06111de34599f64facb35afa42b57e",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/04-big-ben/image_b.png",
+      "width": 732,
+      "height": 938,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "5265a87464319c9f6d011421c0ba3cbd8672faada72d33e93905141da9311a01",
+      "decoded_sha256": "76f7eb43052ef38e9133e74adfc6eccfa12f558b98573c797f0975b94582135b",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/05-harbor/image_a.png",
+      "width": 338,
+      "height": 452,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "d7d8f512efc0dd5f85264bb305785cd204e612d8e704a827ac153b121daf76e5",
+      "decoded_sha256": "ae825f2f24b424146d5188782c84089b96f52b11d89ab62cf80ad48ce60d2cef",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/05-harbor/image_b.png",
+      "width": 338,
+      "height": 452,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "ffe19c131b4a71c63c8e7a18681905766a81b73f42ced87052d9421c2f383630",
+      "decoded_sha256": "978a0aa04eafbc885e6a8c7cfb3ad7f15fec05fef3dde8b3330f4a7c33f1be79",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/06-dollhouse/image_a.png",
+      "width": 564,
+      "height": 322,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "e3d3aa02b8333f5e668434f1f45c397c4be84f22d1b8ebe19bbb353869378ad5",
+      "decoded_sha256": "79bf8d06d0bc9f3a8ca58d21a1c193f06b3e204537bb081bbca6ea0de9f454ff",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/06-dollhouse/image_b.png",
+      "width": 564,
+      "height": 322,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "acb6ac5aa4aaa77c4994861a3d09a777a51704c7595a4e002f86e5a2001f36e8",
+      "decoded_sha256": "1082b55861e10475a59a476906526fb8890b5d57c772dd157cf3ea3bcd9d8ac6",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/07-beach/image_a.png",
+      "width": 586,
+      "height": 600,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "0b1feaed4402ce5b01151fc1c4fbdea7e097a60d84b7cf0d6b05da71ee5c4fcf",
+      "decoded_sha256": "3dd2288191b9ae889c079fe7a470d13da09ef70bc1d04417f05664b1d11033e6",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/07-beach/image_b.png",
+      "width": 586,
+      "height": 600,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "2643317464b49f70873c4b0ccb42e9552aba0cae54eb77346d0161a1f5a2ddc2",
+      "decoded_sha256": "53d913cb73e9d5317b0ecc63754edd8cb83088408df5dcb2a8cd26053791e3e8",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/08-dollhouse-duplicate/image_a.png",
+      "width": 564,
+      "height": 322,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "e3d3aa02b8333f5e668434f1f45c397c4be84f22d1b8ebe19bbb353869378ad5",
+      "decoded_sha256": "79bf8d06d0bc9f3a8ca58d21a1c193f06b3e204537bb081bbca6ea0de9f454ff",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": "data/pairs/06-dollhouse/image_a.png",
+      "byte_duplicate_of": "data/pairs/06-dollhouse/image_a.png"
+    },
+    {
+      "path": "data/pairs/08-dollhouse-duplicate/image_b.png",
+      "width": 564,
+      "height": 322,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "acb6ac5aa4aaa77c4994861a3d09a777a51704c7595a4e002f86e5a2001f36e8",
+      "decoded_sha256": "1082b55861e10475a59a476906526fb8890b5d57c772dd157cf3ea3bcd9d8ac6",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": "data/pairs/06-dollhouse/image_b.png",
+      "byte_duplicate_of": "data/pairs/06-dollhouse/image_b.png"
+    },
+    {
+      "path": "data/pairs/09-underwater/image_a.png",
+      "width": 788,
+      "height": 446,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "db0011ef970b412de3353991d899da1cd6ffc36e0466c69115ec431ae57678ff",
+      "decoded_sha256": "9d4474702d2e52e89ae3dd67fdda52dfbcf8007b0e4d0b860c380e7462dd988d",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "data/pairs/09-underwater/image_b.png",
+      "width": 788,
+      "height": 446,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "4a5fd673dcb464df2898ae446c49059dadc8c4cc506347ee969599ca06b6e12d",
+      "decoded_sha256": "6d375a5bfcd3de3382bdc7e883d7df8b6b8e9dd66cf64fe580d4753924654acb",
+      "stage": "cropped_unprocessed",
+      "owner": "Seray",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/game_images/medium/level_01/img1.png",
+      "width": 908,
+      "height": 462,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "ef6f9b4af4fc63b71ec1ea80257c3bf6763a5c79c241452c9aa4ebb632c05e21",
+      "decoded_sha256": "4fa8e5b27b8d6f9dcf9cace00afbacc8a87b945b9f6ec70c208dc3c4da87c2bf",
+      "stage": "raw_unprocessed",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/game_images/medium/level_01/img2.png",
+      "width": 909,
+      "height": 452,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "49dc4e24d7508ee7b6b7f211ab0cfa17a80792c4bfb52448023f9c5ce0efe091",
+      "decoded_sha256": "7008fcfb2f54372add089311128c664602f95d7ebd28e69a40c59a46c3bc23a0",
+      "stage": "raw_unprocessed",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/aligned_brightness_corrected.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "d2f6b78b088e3191395397e468a30fcfebae0640f47fbd493a539c763c7fe089",
+      "decoded_sha256": "db2903d29f70410aae0385a9a7e0551706a4444d7570aaf89ab4ceb57a891b87",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/aligned_color.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "df6fdb9e2d0c6733360dac41b24306f04a5f907d76928d74694a38b5d136f57a",
+      "decoded_sha256": "e6a052feb2b6a9fbd0e0b6f69527170c148056df61081655ed58ae79910135d1",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/comparison.png",
+      "width": 1800,
+      "height": 916,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "7396dd3e3a52c3f99bb4801d77c195c99593d40b0477b42a9ccf3ad9bc416735",
+      "decoded_sha256": "f9a0f3c3a715ebb88b537b45d233b425db7ccc17c04e8ef38dede9fb68897a44",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/original_image_1.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "b928805e877e016717da26525bd01395c619adde7a0b8da8e308b8d81ded2cfd",
+      "decoded_sha256": "1c8bd3fa6a57aaec6556130b5ec60c1803a46c6d3b034264436a8e2db884f7a5",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/original_image_2.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "0c65a9442cf627e5a8615e6a81eca6038024e4bb8c2ffe49c2d321a04ae66067",
+      "decoded_sha256": "047b7abcbfdcaf86314b64b5fed468b88d0f57e5468965abaab009f525fc71ec",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/processed_difference.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "01186689d3e6022302a91821ad30ce1b050712d968edf95a1e64a6fd6d634d08",
+      "decoded_sha256": "28747e9667475993a9908931e254710bf656e49332f14669b67f8d847b182174",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    },
+    {
+      "path": "dip_project/outputs/raw_difference.png",
+      "width": 900,
+      "height": 458,
+      "channels": 3,
+      "dtype": "uint8",
+      "sha256": "6f7ad93ced949966008de30063505096cea4e2b1ee7fa80b7028ae10a40c8a47",
+      "decoded_sha256": "3277c0b4a04cdf693a02055887a077869319ead3c32543e31a4b2cdeed425cb3",
+      "stage": "presentation_or_processed_export_excluded",
+      "owner": "Naz",
+      "decoded_duplicate_of": null,
+      "byte_duplicate_of": null
+    }
+  ]
+}

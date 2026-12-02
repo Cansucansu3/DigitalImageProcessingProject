@@ -3,6 +3,11 @@ from typing import Dict, Tuple
 import cv2
 import numpy as np
 
+if __package__:
+    from .alignment import AlignmentError, ecc_transform, orb_transform, register, warp_with_overlap
+else:
+    from alignment import AlignmentError, ecc_transform, orb_transform, register, warp_with_overlap
+
 
 def load_images(path1: str, path2: str, max_size: int = 900) -> Tuple[np.ndarray, np.ndarray]:
     img1 = cv2.imread(str(path1), cv2.IMREAD_COLOR)
@@ -28,106 +33,41 @@ def to_grayscale(img: np.ndarray) -> np.ndarray:
 
 
 def align_images(
-    ref: np.ndarray,
-    moving: np.ndarray,
-    max_features: int = 5000,
-    keep_ratio: float = 0.25,
+    ref: np.ndarray, moving: np.ndarray, max_features: int = 5000, keep_ratio: float = 0.25,
 ) -> Tuple[np.ndarray, bool, float]:
-    g1 = to_grayscale(ref)
-    g2 = to_grayscale(moving)
-
-    orb = cv2.ORB_create(nfeatures=max_features)
-    kp1, des1 = orb.detectAndCompute(g1, None)
-    kp2, des2 = orb.detectAndCompute(g2, None)
-
-    if des1 is None or des2 is None or len(kp1) < 10 or len(kp2) < 10:
-        return moving.copy(), False, 0.0
-
-    matcher = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
-    matches = matcher.match(des2, des1)
-    matches = sorted(matches, key=lambda m: m.distance)
-
-    keep_count = max(int(len(matches) * keep_ratio), 10)
-    matches = matches[:keep_count]
-    if len(matches) < 10:
-        return moving.copy(), False, 0.0
-
-    pts_moving = np.float32([kp2[m.queryIdx].pt for m in matches]).reshape(-1, 1, 2)
-    pts_ref = np.float32([kp1[m.trainIdx].pt for m in matches]).reshape(-1, 1, 2)
-
-    homography, mask = cv2.findHomography(pts_moving, pts_ref, cv2.RANSAC, 5.0)
-    if homography is None or mask is None:
-        return moving.copy(), False, 0.0
-
-    inlier_ratio = float(mask.sum()) / float(len(mask))
-    if inlier_ratio < 0.30:
-        return moving.copy(), False, inlier_ratio
-
-    h, w = ref.shape[:2]
-    aligned = cv2.warpPerspective(
-        moving,
-        homography,
-        (w, h),
-        flags=cv2.INTER_LINEAR,
-        borderMode=cv2.BORDER_REPLICATE,
-    )
-    return aligned, True, inlier_ratio
+    matrix, score, _ = orb_transform(to_grayscale(ref), to_grayscale(moving), max_features, keep_ratio)
+    if matrix is None:
+        return moving.copy(), False, score
+    image, _ = warp_with_overlap(moving, matrix, ref.shape[:2])
+    return image, True, score
 
 
 def align_ecc(
-    ref: np.ndarray,
-    moving: np.ndarray,
-    iterations: int = 100,
-    eps: float = 1e-6,
+    ref: np.ndarray, moving: np.ndarray, iterations: int = 100, eps: float = 1e-6,
 ) -> Tuple[np.ndarray, bool]:
-    g1 = to_grayscale(ref).astype(np.float32)
-    g2 = to_grayscale(moving).astype(np.float32)
-
-    warp_matrix = np.eye(2, 3, dtype=np.float32)
-    criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, iterations, eps)
-
-    try:
-        _, warp_matrix = cv2.findTransformECC(
-            g1, g2, warp_matrix, cv2.MOTION_AFFINE, criteria, None, 5
-        )
-    except cv2.error:
+    matrix, _, _ = ecc_transform(to_grayscale(ref), to_grayscale(moving), iterations, eps)
+    if matrix is None:
         return moving.copy(), False
-
-    h, w = ref.shape[:2]
-    aligned = cv2.warpAffine(
-        moving,
-        warp_matrix,
-        (w, h),
-        flags=cv2.INTER_LINEAR + cv2.WARP_INVERSE_MAP,
-        borderMode=cv2.BORDER_REPLICATE,
-    )
-    return aligned, True
+    image, _ = warp_with_overlap(moving, matrix, ref.shape[:2])
+    return image, True
 
 
-def equalize_brightness(ref: np.ndarray, img: np.ndarray) -> np.ndarray:
-    # Convert images to LAB color space
-    lab_ref = cv2.cvtColor(ref, cv2.COLOR_BGR2LAB)
-    lab_img = cv2.cvtColor(img, cv2.COLOR_BGR2LAB)
-
-    # Extract brightness channels
-    l_ref = lab_ref[:, :, 0].astype(np.float32)
-    l_img = lab_img[:, :, 0].astype(np.float32)
-
-    # Calculate brightness statistics
-    mean_ref = float(l_ref.mean())
-    std_ref = float(l_ref.std())
-
-    mean_img = float(l_img.mean())
-    std_img = float(l_img.std()) + 1e-6
-
-    # Adjust brightness
-    l_new = ((l_img - mean_img) / std_img) * std_ref + mean_ref
-
-    # Replace only the brightness channel
-    lab_img[:, :, 0] = np.clip(l_new, 0, 255).astype(np.uint8)
-
-    # Convert back to color image
-    return cv2.cvtColor(lab_img, cv2.COLOR_LAB2BGR)
+def equalize_brightness(ref: np.ndarray, img: np.ndarray, valid: np.ndarray | None = None) -> np.ndarray:
+    # Naz's global LAB lightness mean/std correction, restricted to real overlap.
+    lab_ref, lab_img = (cv2.cvtColor(image.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+                        for image in (ref, img))
+    if valid is None:
+        valid = np.ones(ref.shape[:2], dtype=bool)
+    target, source = lab_ref[:, :, 0][valid], lab_img[:, :, 0][valid]
+    mean_ref, mean_img = float(target.mean()), float(source.mean())
+    std_ref, std_img = float(target.std()), float(source.std())
+    if min(std_ref, std_img) < 1e-6 or (mean_ref == mean_img and std_ref == std_img):
+        return img.copy()
+    l = lab_img[:, :, 0]
+    l[valid] = np.clip((source - mean_img) * (std_ref / std_img) + mean_ref, 0., 100.)
+    adjusted = np.rint(cv2.cvtColor(lab_img, cv2.COLOR_LAB2BGR) * 255).astype(np.uint8)
+    adjusted[~valid] = img[~valid]
+    return adjusted
 
 
 def apply_clahe(gray: np.ndarray, clip_limit: float = 2.0, grid_size: int = 8) -> np.ndarray:
@@ -149,34 +89,42 @@ def filter_image(gray: np.ndarray, method: str = "gaussian") -> np.ndarray:
 def preprocess_images(
     img1: np.ndarray,
     img2: np.ndarray,
-    filter_method: str = "gaussian",
+    filter_method: str | None = "gaussian",
     use_clahe: bool = False,
+    *,
+    strict_alignment: bool = False,
 ) -> Dict[str, object]:
-    aligned, ok, inlier_ratio = align_images(img1, img2)
-    alignment_method = "ORB+RANSAC"
-
-    if not ok:
-        aligned, ok = align_ecc(img1, img2)
-        alignment_method = "ECC" if ok else "none"
-        inlier_ratio = 0.0
-
-    brightness_corrected = equalize_brightness(img1, aligned)
-
-    g1 = to_grayscale(img1)
-    g2 = to_grayscale(brightness_corrected)
-
-    if use_clahe:
-        g1 = apply_clahe(g1)
-        g2 = apply_clahe(g2)
-
-    f1 = filter_image(g1, method=filter_method)
-    f2 = filter_image(g2, method=filter_method)
-
-    return {
+    """Return BGR color stages and preserve filtered grayscale for legacy callers."""
+    try:
+        registration = register(img1, img2)
+    except AlignmentError as error:
+        if strict_alignment or img1.shape != img2.shape:
+            raise
+        aligned = img2.copy()
+        valid = np.ones(img1.shape[:2], bool)
+        matrix = None
+        method, ratio, attempts = "none", 0., error.attempts
+    else:
+        aligned, valid = registration.image, registration.valid_overlap
+        matrix = registration.moving_to_reference
+        method, ratio, attempts = registration.method, registration.inlier_ratio, registration.attempts
+    corrected = aligned if method == "identical" else equalize_brightness(img1, aligned, valid)
+    result = {
         "ref_color": img1,
-        "aligned_color": brightness_corrected,
-        "ref_filtered": f1,
-        "aligned_filtered": f2,
-        "alignment_method": alignment_method,
-        "inlier_ratio": inlier_ratio,
+        "aligned_color": corrected,
+        "valid_overlap": valid,
+        "transform": matrix,
+        "reference_to_moving": None if matrix is None else np.linalg.inv(matrix),
+        "coordinate_reference": "image_a",
+        "alignment_success": matrix is not None,
+        "alignment_method": method,
+        "inlier_ratio": ratio,
+        "alignment_attempts": attempts,
     }
+    if filter_method is not None:
+        g1, g2 = to_grayscale(img1), to_grayscale(corrected)
+        if use_clahe:
+            g1, g2 = apply_clahe(g1), apply_clahe(g2)
+        result["ref_filtered"] = filter_image(g1, method=filter_method)
+        result["aligned_filtered"] = filter_image(g2, method=filter_method)
+    return result

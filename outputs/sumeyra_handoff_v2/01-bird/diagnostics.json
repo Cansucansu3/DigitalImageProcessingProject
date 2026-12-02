@@ -1,0 +1,111 @@
+{
+  "algorithm": "unweighted CIELAB symmetric local matching + Otsu",
+  "lab_weights": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "radius_pixels": 1,
+  "neighborhood": [
+    3,
+    3
+  ],
+  "otsu_multiplier": 1.15,
+  "minimum_threshold_lab": 10.0,
+  "otsu_threshold_lab": 26.459800720214844,
+  "final_threshold_lab": 30.428770828247067,
+  "valid_pixels": 91749,
+  "invalid_pixels": 699,
+  "detected_pixels": 1415,
+  "identical_inputs": false,
+  "pair": "01-bird",
+  "source_image_a": "data/pairs/01-bird/image_a.png",
+  "source_image_b": "data/pairs/01-bird/image_b.png",
+  "crop_alignment_warnings": [],
+  "annotation_status": "missing",
+  "v1_published_mask_match": true,
+  "before_final_threshold_lab": 28.44296073913574,
+  "before_detected_pixels": 2002,
+  "compared_common_valid_pixels": 91749,
+  "before_detected_on_common": 1835,
+  "after_detected_on_common": 1415,
+  "status": "preliminary_without_manual_ground_truth",
+  "alignment_method": "ORB+RANSAC",
+  "inlier_ratio": 0.9963768115942029,
+  "alignment_attempts": [
+    {
+      "method": "ORB+RANSAC",
+      "status": "accepted",
+      "inlier_ratio": 0.9963768115942029,
+      "estimated_moving_to_reference": [
+        [
+          1.0060517881285762,
+          -0.00035861843210034146,
+          -1.0501743412268683
+        ],
+        [
+          0.0028061608259698735,
+          1.0041905395173572,
+          -0.5830801459278744
+        ],
+        [
+          1.5311735299653176e-05,
+          5.601641703351452e-06,
+          1.0
+        ]
+      ],
+      "overlap_fraction": 0.9924389927310489,
+      "max_corner_displacement_px": 1.2739644050598145,
+      "correlation_before": 0.9301121939267503,
+      "correlation_after": 0.9652080971104282
+    }
+  ],
+  "transform_moving_to_reference": [
+    [
+      1.0060517881285762,
+      -0.00035861843210034146,
+      -1.0501743412268683
+    ],
+    [
+      0.0028061608259698735,
+      1.0041905395173572,
+      -0.5830801459278744
+    ],
+    [
+      1.5311735299653176e-05,
+      5.601641703351452e-06,
+      1.0
+    ]
+  ],
+  "transform_reference_to_moving": [
+    [
+      0.9939677518953376,
+      0.00034914370141237366,
+      1.0440430078078071
+    ],
+    [
+      -0.002786421769212197,
+      0.9958227300646227,
+      0.5777182341185119
+    ],
+    [
+      -1.5203762577027209e-05,
+      -5.583588129812854e-06,
+      0.9999807777192701
+    ]
+  ],
+  "coordinate_reference": "image_a",
+  "coordinate_convention": "zero-based (x,y) pixel centers",
+  "source_a_width_height": [
+    288,
+    321
+  ],
+  "source_b_width_height": [
+    288,
+    321
+  ],
+  "warp_interpolation": "OpenCV INTER_LINEAR; only pixels with full source support are valid",
+  "brightness": "Naz LAB-L mean/std match over valid overlap; float LAB",
+  "spatial_filter": "none",
+  "output_contract": "A-grid BGR uint8 images; float32 LAB distances; uint8 0/255 mask and overlap"
+}

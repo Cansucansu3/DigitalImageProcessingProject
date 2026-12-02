@@ -1,0 +1,42 @@
+[
+  {
+    "pair": "03-mountain-forest",
+    "status": "ok",
+    "alignment_method": "ORB+RANSAC",
+    "valid_fraction": 0.9490723997053111,
+    "after_detected_pixels": 76031,
+    "after_final_threshold_lab": 16.784227275848387,
+    "source_image_a": "data/pairs/03-mountain-forest/image_a.png",
+    "source_image_b": "data/pairs/03-mountain-forest/image_b.png",
+    "crop_alignment_warnings": [
+      "Possible misalignment. Inspect the preview and send the unchanged pair to Naz."
+    ],
+    "annotation_status": "missing",
+    "v1_published_mask_match": null,
+    "before_final_threshold_lab": 19.960644721984863,
+    "before_detected_pixels": 74486,
+    "compared_common_valid_pixels": 141706,
+    "before_detected_on_common": 69567,
+    "after_detected_on_common": 76031,
+    "classification": "challenging"
+  },
+  {
+    "pair": "naz-medium-level-01",
+    "status": "ok",
+    "alignment_method": "ECC",
+    "valid_fraction": 0.9826506093025916,
+    "after_detected_pixels": 88783,
+    "after_final_threshold_lab": 23.909023094177243,
+    "source_image_a": "dip_project/game_images/medium/level_01/img1.png",
+    "source_image_b": "dip_project/game_images/medium/level_01/img2.png",
+    "crop_alignment_warnings": [],
+    "annotation_status": "missing",
+    "v1_published_mask_match": null,
+    "before_final_threshold_lab": 27.773752021789548,
+    "before_detected_pixels": 101069,
+    "compared_common_valid_pixels": 403208,
+    "before_detected_on_common": 100357,
+    "after_detected_on_common": 86593,
+    "classification": "challenging"
+  }
+]
