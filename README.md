@@ -73,6 +73,37 @@ The detector uses unweighted CIELAB, symmetric nearest-color matching at radius
 neither direction of the neighborhood search and are also excluded from Otsu and
 the output mask. The integration does not perform region processing.
 
+## Run the game UI
+
+Install `requirements.txt` in the project virtual environment, then start the
+Streamlit UI from the checkout root:
+
+```powershell
+streamlit run app.py
+```
+
+The UI runs Naz's preprocessing and the fixed V3 R166 detector on the selected
+pair. The game uses automatically grouped connected components from the V3
+binary mask as candidate regions; it does not use manually entered boxes as
+game targets. The difficulty's minimum area only filters those generated
+candidates.
+
+The full-screen winter lobby uses `static/winter-home-bg.png`; its static-file
+serving and dark palette are configured in `.streamlit/config.toml`.
+
+Upload two same-size PNGs to play. To retain a new pair for an unseen-data
+evaluation, use **Add this pair to the unseen test set**. The UI saves the
+original PNG bytes under `data/independent_test/pairs/<pair>/image_a.png` and
+`image_b.png`; it does not save preprocessed images. If alignment leaves
+unsupported pixels, `valid_overlap.png` is saved alongside them. Pair names
+use lowercase letters, numbers, and hyphens, and existing pair folders are
+never overwritten.
+
+Optional ground-truth boxes use zero-based inclusive `[x0, y0, x1, y1]`
+coordinates and are stored separately under
+`data/independent_test/annotations/<pair>/` in the repository's annotation
+format. They are evaluation labels only and never affect game detection.
+
 ## Dataset and handoff
 
 | Split | Pairs | Purpose |

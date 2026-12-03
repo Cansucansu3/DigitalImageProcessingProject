@@ -5,4 +5,6 @@ scikit-image
 matplotlib
 pillow
 pytest
+streamlit
+streamlit-image-coordinates
 
