@@ -110,6 +110,18 @@ Separate scientific regions can correspond to one displacement. The game checks 
 
 Run `python -m evaluation.gameplay_targets` to compare regions and logical targets on the annotated development set. Each logical target earns at most one true positive. Its first eligible member is matched using the existing box rule. Any distinct annotation lost to a merge stays in the false-negative count. Across the seven development pairs, the scientific results remain **42 TP, 6 FP, 3 FN, F1 0.903**. Logical targets produce **42 TP, 5 FP, 3 FN, F1 0.913**. The sole grouping is the Bird worm-head displacement. The identical control has zero regions and targets. The rule can miss displacements across very different backgrounds and cannot distinguish visually indistinguishable swaps from true motion using two still frames. No independent validation set was available.
 
+### Progressive Feature-Based Hint Generation Using Classical Digital Image Processing
+
+The Hint button reveals a spatial clue first, a feature-based clue second, and (on Easy and Medium) broad yellow dashed outlines on both images third. The outlines preserve the existing hitboxes and award no score. The game chooses undiscovered logical targets in stable scientific region order. The current target remains selected until discovered. At its maximum stage, the player can explicitly request a hint for another eligible target. Each new stage uses one request and applies its own cost, with a zero score floor.
+
+| Difficulty | Stage 1 | Stage 2 | Stage 3 | Requests per round |
+| --- | ---: | ---: | ---: | ---: |
+| Easy | 10 | 20 | 40 | 5 |
+| Medium | 20 | 35 | 60 | 4 |
+| Hard | 30 | 50 | unavailable | 3 |
+
+The hint module derives location, actual changed area, LAB chroma and lightness residuals, and tolerant Canny edge evidence from the registered images. It reuses accepted reciprocal displacement groups and falls back to a general clue when evidence is weak or mixed. Features are cached together with the live detector result for the image pair. No annotation, question-specific text, or external service is used. See [the technical summary](docs/TECHNICAL_SUMMARY.md#progressive-feature-based-hint-generation-using-classical-digital-image-processing) for numerical thresholds and example results.
+
 ### Optional Chrome regression
 
 With Streamlit running, install Playwright into the test environment and point the browser regression at the local game. The script checks both panels on Big Ben, Bird, Underwater, and an uploaded Dollhouse pair.
@@ -117,6 +129,7 @@ With Streamlit running, install Playwright into the test environment and point t
 ```powershell
 .\.venv\Scripts\python.exe -m pip install playwright
 .\.venv\Scripts\python.exe tools/check_game_canvas.py --chrome 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+.\.venv\Scripts\python.exe tools/check_game_hints.py --chrome 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 ```
 
 ### Save an independent evaluation sample

@@ -1,4 +1,4 @@
-﻿# Technical project summary
+# Technical project summary
 
 This is a technical summary for the team. Course submission requirements were unavailable in the repository and this document has not been verified against an instructor rubric.
 
@@ -36,3 +36,29 @@ Final missed labels are Dollhouse 04 and 11 and Beach 02. Bird retains one dupli
 ## Demonstration and handoff
 
 Start with a curated pair in the application, then upload a separate same-size PNG pair to demonstrate live processing. Use the analysis tab to inspect the difference mask and region results. Use the identical pair to demonstrate the empty-result guard. Before submitting, confirm course-specific deliverables, network or offline presentation requirements, and the exact tested Git commit with the team.
+
+## Progressive Feature-Based Hint Generation Using Classical Digital Image Processing
+
+`integration/hint_system.py` separates visual evidence, classification, clue text, and immutable per-round progression. `app.py` caches the feature table alongside the detector result. The shared game canvas renders normalized rectangles with pointer events disabled. The first two stages leave the canvas unmarked. The third stage uses per-member rectangles, padded by at least 8% of each image axis or 40% of the box extent and clipped to the image. It leaves scoring, masks, boxes and hitboxes unchanged.
+
+A 3 by 3 grid uses normalized box centers. Grouped sites spanning cells use a row, column, or multi-area description. Size uses the union of valid, changed R166 pixels inside member boxes, divided by total image area. The size bands are <0.1%, 0.1% to <0.5%, 0.5% to 2%, and >2%. This avoids counting the gap in a displacement or double-counting overlapping boxes.
+
+OpenCV float CIELAB conversion uses normalized BGR and LAB units with L in 0?100. Chroma is the median of hypot(delta a, delta b). Lightness is the median absolute delta L, with the signed median and fraction of pixels agreeing in sign also recorded. Canny runs on the full lightness image in 8-bit form at thresholds 40/100. Symmetric unmatched edge fraction uses a one-pixel tolerance, a two-pixel neighborhood of the changed pixels, and excludes a three-pixel band next to invalid warp support. Both edge densities are recorded. Full-image processing avoids creating Canny edges at crop borders.
+
+The rule requires at least 16 changed pixels before producing a specific clue. It first recognizes pairs accepted by the existing reciprocal appearance-and-shape correspondence. For other targets it uses the following rules in order:
+
+1. Color when median chroma is at least 12 LAB units and at least 1.5 times the lightness median, with quiet edges.
+2. Shape or structure when at least 12 edges are sampled (combined count) and at least 48% remain unmatched.
+3. Brightness when median absolute lightness is at least 12 units and at least 1.5 times chroma, with 80% sign agreement and quiet edges.
+4. General visual difference otherwise. Quiet edges mean fewer than 12 sampled edges or no more than 32% unmatched.
+
+The minimum support and dominance margin prevent a few pixels or comparable chromatic and lightness changes from triggering a specific clue. The mismatch gap allows uncertain structure to fall back. The thresholds are interpretable presentation heuristics. They were not optimized against annotations. Canny evidence does not establish object insertion or removal. Brightness direction describes aligned, corrected B relative to A. Hints describe detected candidates, which may include false positives. No semantic object names are inferred.
+
+Verified dynamic Stage 2 examples:
+
+- Bird, grouped sites: "A small detail may have changed its position in the bottom-right area."
+- Harbor: "Look for a medium-sized color change in the middle-left area."
+- Big Ben: "Look in the center for a very small detail that appears brighter in Image B."
+- Park: "Look for a medium-sized change in shape or structure in the center."
+
+The seven real development pairs were reviewed against their actual image regions. Synthetic controls cover color, lightness, structure, tiny and invalid regions, displacement and conservative fallbacks. The identical control had no hint features. Local cached-stage feature extraction cost was measured separately as the median of five warmed calls per pair. It ranged from about 6 to 27 ms for the seven pairs, with no image processing on each request. The pipeline retained identical V3 masks for all eight cases, scientific F1 0.903 and logical-target F1 0.913. These are prior development-set detection metrics, not independent evidence of hint quality or generalization.

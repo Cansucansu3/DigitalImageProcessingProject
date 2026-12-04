@@ -12,6 +12,8 @@ from streamlit.components.v1 import declare_component
 from integration.gameplay import decode_png, detect_game_pair, save_independent_pair
 from integration.game_interaction import feedback_markers, score_click
 from integration.game_targets import gameplay_target_ids
+from integration.hint_system import (HINT_POLICIES, HintState, extract_hint_features,
+                                     hint_message, next_hint, request_hint)
 
 st.set_page_config(
     page_title="Visual Detective Battle - CS4007",
@@ -144,7 +146,7 @@ DIFFICULTY_SETTINGS = {
         "time_limit": 90,
         "hit_points": 100,
         "miss_penalty": 15,
-        "hint_cost": 40,
+        "hint_mode": "easy",
         "badge": "🟢 ROOKIE",
         "tagline": "Relaxed 90s timer • Lower penalties"
     },
@@ -152,7 +154,7 @@ DIFFICULTY_SETTINGS = {
         "time_limit": 60,
         "hit_points": 150,
         "miss_penalty": 25,
-        "hint_cost": 60,
+        "hint_mode": "medium",
         "badge": "🟡 INVESTIGATOR",
         "tagline": "Standard 60s timer • Balanced detective mode"
     },
@@ -160,7 +162,7 @@ DIFFICULTY_SETTINGS = {
         "time_limit": 45,
         "hit_points": 200,
         "miss_penalty": 40,
-        "hint_cost": 80,
+        "hint_mode": "hard",
         "badge": "🔴 FORENSIC MASTER",
         "tagline": "Fast 45s timer • Higher stakes"
     }
@@ -687,7 +689,7 @@ def init_game_state():
         "score": 0,
         "found_indices": set(),
         "wrong_click_notice": False,
-        "hint_text": None,
+        "hint_state": HintState(),
         "last_click": None,
         "round_generation": 0,
         "reveal_all": False,
@@ -706,7 +708,7 @@ def reset_round(start=True):
     st.session_state.score = 0
     st.session_state.found_indices = set()
     st.session_state.wrong_click_notice = False
-    st.session_state.hint_text = None
+    st.session_state.hint_state = HintState()
     st.session_state.round_generation += 1
     st.session_state.last_click = None
     st.session_state.reveal_all = False
@@ -752,6 +754,7 @@ def cached_detection(image_a_bytes, image_b_bytes):
     result["target_ids"] = gameplay_target_ids(
         result["image_a"], result["image_b"], result["binary_mask"], result["boxes"]
     )
+    result["hint_features"] = extract_hint_features(result)
     return result
 
 # ==========================================
@@ -1005,18 +1008,35 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
 tab_game, tab_tech = st.tabs(["🎮 Playable Detective Game", "🔬 DIP Pipeline & Technical Analysis"])
 
 with tab_game:
+    policy = HINT_POLICIES[cfg["hint_mode"]]
+    features = results["hint_features"]
+    hint_active = (st.session_state.game_active and not st.session_state.game_over
+                   and seconds_remaining(cfg["time_limit"]) > 0)
+    found = st.session_state.found_indices
     ctrl_col1, ctrl_col2 = st.columns(2)
     with ctrl_col1:
-        hint_disabled = not st.session_state.game_active or st.session_state.game_over or len(st.session_state.found_indices) == total_diffs
-        if st.button(f"💡 Hint (-{cfg['hint_cost']} pts)", disabled=hint_disabled, width="stretch"):
-            unfound = [i for i in unique_targets if i not in st.session_state.found_indices]
-            if unfound:
-                _, _, width, height = boxes[unfound[0]]
-                relative_size = (width * height) / (img1_bgr.shape[0] * img1_bgr.shape[1])
-                size = "small" if relative_size < 0.004 else "larger"
-                st.session_state.hint_text = f"One remaining difference is a {size} detail."
-                st.session_state.score = max(0, st.session_state.score - cfg["hint_cost"])
-                st.rerun()
+        state = st.session_state.hint_state
+        target, stage, reason = next_hint(state, policy, features, found, hint_active)
+        move_target, move_stage, _ = next_hint(state, policy, features, found, hint_active, move=True)
+        purchase = st.button(
+            f"Hint | Stage {stage} (-{policy.costs[stage - 1]} pts)" if stage else "Hint",
+            key="request_hint", width="stretch", disabled=target is None,
+        )
+        move = target is None and move_target is not None and st.button(
+            f"Hint another target | Stage {move_stage} (-{policy.costs[move_stage - 1]} pts)",
+            key="move_hint", width="stretch",
+        )
+        if purchase or move:
+            state, score, _ = request_hint(
+                state, policy, features, found, hint_active, st.session_state.score, move=move,
+            )
+            st.session_state.hint_state = state
+            st.session_state.score = score
+            st.rerun()
+        visible_stage = state.stage(state.active) if hint_active and state.active not in found else 0
+        st.caption(f"Hints remaining: {policy.allowance - state.used} | Current stage: {visible_stage or 'none'}")
+        if reason:
+            st.caption(reason)
     with ctrl_col2:
         if st.button("👁️ Reveal Answers", width="stretch"):
             st.session_state.reveal_all = True
@@ -1052,8 +1072,15 @@ with tab_game:
 
     st.divider()
 
-    if st.session_state.hint_text and not st.session_state.game_over:
-        st.info(st.session_state.hint_text)
+    hint_outlines = ()
+    with st.container(key="hint_message"):
+        if visible_stage and not st.session_state.game_over:
+            feature = features[state.active]
+            st.info(hint_message(feature, visible_stage))
+            if visible_stage == 3:
+                hint_outlines = feature.outlines
+        elif hint_active:
+            st.info("Use Hint for a location clue. Later stages provide more detail.")
     if st.session_state.wrong_click_notice:
         st.toast(f"That was not a difference. Penalty: up to {cfg['miss_penalty']} points.")
         st.session_state.wrong_click_notice = False
@@ -1070,7 +1097,7 @@ with tab_game:
         images={"a": canvas_png(img1_bgr), "b": canvas_png(img2_bgr)},
         markers=feedback_markers(boxes, st.session_state.found_indices,
                                  st.session_state.reveal_all, img1_bgr.shape, target_ids=target_ids),
-        enabled=active, height=height, width=width,
+        hints=hint_outlines, enabled=active, height=height, width=width,
         key=f"game_canvas_{st.session_state.round_generation}", default=None,
     )
     if active and isinstance(event, dict) and isinstance(event.get("id"), str):
@@ -1085,8 +1112,6 @@ with tab_game:
                 st.session_state.found_indices = found
                 st.session_state.score = score
                 st.session_state.wrong_click_notice = outcome == "miss"
-                if outcome == "found":
-                    st.session_state.hint_text = None
                 st.rerun()
 
 with tab_tech:
