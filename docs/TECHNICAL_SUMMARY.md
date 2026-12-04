@@ -35,7 +35,7 @@ Final missed labels are Dollhouse 04 and 11 and Beach 02. Bird retains one dupli
 
 ## Demonstration and handoff
 
-Start with a curated pair in the application, then upload a separate same-size PNG pair to demonstrate live processing. Use the analysis tab to inspect the difference mask and region results. Use the identical pair to demonstrate the empty-result guard. Before submitting, confirm course-specific deliverables, network or offline presentation requirements, and the exact tested Git commit with the team.
+Start with a curated pair in the application, then upload a separate pair of corresponding PNGs with similar aspect ratios to demonstrate live processing. Use the analysis tab to inspect the difference mask and region results. Use the identical pair to demonstrate the empty-result guard. Before submitting, confirm course-specific deliverables, network or offline presentation requirements, and the exact tested Git commit with the team.
 
 ## Progressive Feature-Based Hint Generation Using Classical Digital Image Processing
 
@@ -62,3 +62,11 @@ Verified dynamic Stage 2 examples:
 - Park: "Look for a medium-sized change in shape or structure in the center."
 
 The seven real development pairs were reviewed against their actual image regions. Synthetic controls cover color, lightness, structure, tiny and invalid regions, displacement and conservative fallbacks. The identical control had no hint features. Local cached-stage feature extraction cost was measured separately as the median of five warmed calls per pair. It ranged from about 6 to 27 ms for the seven pairs, with no image processing on each request. The pipeline retained identical V3 masks for all eight cases, scientific F1 0.903 and logical-target F1 0.913. These are prior development-set detection metrics, not independent evidence of hint quality or generalization.
+
+## Dimension normalization
+
+A direct stretch was rejected because it changes the input geometry. Cropping to a common size would discard valid content. Instead the game aspect-fits B inside A, adds edge-replicated padding for registration only, and composes the fitted transform with the existing ORB/ECC transform. The fitted transform uses pixel-center resize offsets. The validity mask requires full support in both source images through their complete sampling paths. Low-overlap and unreliable registrations still fail explicitly. Original uploads remain intact.
+
+Initial tests of fitting and registration alone produced spurious mask pixels on a one-pixel unchanged line. The final unequal-size path projects a separate copy of A through B's native grid and applies the same return sampling chain as B. The game displays the original A in the same coordinate frame. In the regression scenes, same-content variants of 710x470 at 707x471, 717x464, 355x235 and 1420x940 produced zero mask pixels. An added chromatic one-pixel line and a larger color edit remained detectable at 707x471. Fine structures that are lost entirely at the lower native resolution cannot be recovered. Extremely different framing or sampling characteristics can still cause residuals or a registration failure.
+
+All eight equal-sized release masks were pixel-identical and both development metrics remained unchanged. The tested Chrome upload used a controlled 710x470 / 707x471 pair, with equal panels and working clicks on both images at desktop and mobile widths.

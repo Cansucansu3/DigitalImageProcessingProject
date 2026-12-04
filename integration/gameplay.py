@@ -13,6 +13,7 @@ import numpy as np
 from dip_project.image_preprocessing import preprocess_images
 from difference_detection.lab_v3 import detect_lab_v3
 from region_processing import extract_regions
+from .dimension_normalization import preprocess_different_dimensions
 
 
 def detect_game_pair(
@@ -32,8 +33,6 @@ def detect_game_pair(
             raise TypeError(f"{name} must be a uint8 BGR NumPy array")
         if image.ndim != 3 or image.shape[2] != 3 or min(image.shape[:2]) == 0:
             raise ValueError(f"{name} must have nonempty shape (height, width, 3)")
-    if image_a.shape != image_b.shape:
-        raise ValueError("Game image pairs must have identical dimensions")
     if min_region_area is not None and (type(min_region_area) is not int or min_region_area < 1):
         raise ValueError("min_region_area must be a positive integer")
     if close_kernel_size is not None and (
@@ -41,16 +40,21 @@ def detect_game_pair(
     ):
         raise ValueError("close_kernel_size must be a positive odd integer")
 
-    stages = preprocess_images(image_a, image_b, filter_method=None, strict_alignment=True)
+    if image_a.shape == image_b.shape:
+        stages = preprocess_images(image_a, image_b, filter_method=None, strict_alignment=True)
+    else:
+        stages = preprocess_different_dimensions(image_a, image_b)
     aligned_a = stages["ref_color"]
     aligned_b = stages["aligned_color"]
     valid = np.asarray(stages["valid_overlap"], dtype=bool)
-    detected = detect_lab_v3(aligned_a, aligned_b, valid_overlap=valid)
+    analysis_a = stages.get("analysis_a", aligned_a)
+    detected = detect_lab_v3(analysis_a, aligned_b, valid_overlap=valid)
 
     overrides = {} if close_kernel_size is None else {"close_kernel_size": close_kernel_size}
     regions = extract_regions(detected.binary_mask, valid, min_region_area=min_region_area, **overrides)
     return {
         "image_a": aligned_a,
+        "analysis_a": analysis_a,
         "image_b": aligned_b,
         "valid_overlap": valid,
         "difference_map": detected.difference_map,
@@ -64,6 +68,7 @@ def detect_game_pair(
         "final_threshold": detected.final_threshold,
         "alignment_method": stages["alignment_method"],
         "inlier_ratio": stages["inlier_ratio"],
+        "dimension_normalization": stages.get("dimension_normalization"),
     }
 
 
@@ -94,7 +99,7 @@ def save_independent_pair(
         raise FileExistsError(f"Pair already exists and will not be overwritten: {destination}")
     result = detect_game_pair(decode_png(image_a_png), decode_png(image_b_png))
     images = {
-        "preprocessed_a.png": result["image_a"],
+        "preprocessed_a.png": result["analysis_a"],
         "preprocessed_b.png": result["image_b"],
         "valid_overlap.png": result["valid_overlap"].astype(np.uint8) * 255,
     }
@@ -109,6 +114,8 @@ def save_independent_pair(
         "raw_sha256": {name: sha256(payload).hexdigest() for name, payload in raw.items()},
         **{key: result[key].tolist() for key in ("moving_to_reference", "reference_to_moving")},
     }
+    if result["dimension_normalization"] is not None:
+        metadata["dimension_normalization"] = result["dimension_normalization"]
     with TemporaryDirectory(prefix=".sample-", dir=root) as temp:
         staged = Path(temp) / pair_id
         staged.mkdir()

@@ -64,7 +64,7 @@ def test_bad_uploads_are_rejected():
         gameplay.decode_png(b"incorrect")
     with pytest.raises(ValueError, match="could not be decoded"):
         gameplay.decode_png(b"\x89PNG\r\n\x1a\n")
-    with pytest.raises(ValueError, match="identical dimensions"):
+    with pytest.raises(ValueError, match="Incompatible image aspect ratios"):
         gameplay.detect_game_pair(np.zeros((20, 20, 3), np.uint8),
                                   np.zeros((21, 20, 3), np.uint8))
 

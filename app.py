@@ -966,9 +966,6 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
         if st.button("Save original PNG pair", width="stretch", key="save_test_pair"):
             try:
                 source_a = decode_png(image_a_bytes)
-                source_b = decode_png(image_b_bytes)
-                if source_a.shape != source_b.shape:
-                    raise ValueError("Image A and Image B must have identical dimensions before saving.")
                 if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", new_pair_id.strip()):
                     raise ValueError("Pair name must use lowercase letters, numbers, and single hyphens.")
                 truth_boxes = parse_truth_boxes(truth_boxes_json, source_a.shape[1], source_a.shape[0])
