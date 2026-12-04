@@ -2,13 +2,14 @@ import streamlit as st
 import cv2
 import numpy as np
 import time
+from math import ceil
 import json
 import hashlib
 import re
 from pathlib import Path
 from PIL import Image
 from streamlit_image_coordinates import streamlit_image_coordinates
-from integration.gameplay import detect_game_pair, save_independent_pair
+from integration.gameplay import decode_png, detect_game_pair, save_independent_pair
 
 st.set_page_config(
     page_title="Visual Detective Battle - CS4007",
@@ -129,16 +130,14 @@ st.markdown("""
 DIFFICULTY_SETTINGS = {
     "🟢 Easy (90s)": {
         "time_limit": 90,
-        "min_area": 500,
         "hit_points": 100,
         "miss_penalty": 15,
         "hint_cost": 40,
         "badge": "🟢 ROOKIE",
-        "tagline": "Relaxed 90s timer • Spots major changes"
+        "tagline": "Relaxed 90s timer • Lower penalties"
     },
     "🟡 Medium (60s)": {
         "time_limit": 60,
-        "min_area": 200,
         "hit_points": 150,
         "miss_penalty": 25,
         "hint_cost": 60,
@@ -147,12 +146,11 @@ DIFFICULTY_SETTINGS = {
     },
     "🔴 Hard (45s)": {
         "time_limit": 45,
-        "min_area": 60,
         "hit_points": 200,
         "miss_penalty": 40,
         "hint_cost": 80,
         "badge": "🔴 FORENSIC MASTER",
-        "tagline": "Fast 45s timer • Catches tiny pixel edits"
+        "tagline": "Fast 45s timer • Higher stakes"
     }
 }
 
@@ -382,7 +380,7 @@ GAME_PAGE_STYLE = """
         min-height: 100% !important;
         background: #140306 url('/app/static/game-page-bg.png') center center / 100% 100% fixed no-repeat !important;
     }
-    [data-testid="stSidebar"] {
+    [data-testid="stSidebar"]:not([data-collapsed="true"]) {
         width: clamp(380px, 29vw, 600px) !important;
         min-width: clamp(380px, 29vw, 600px) !important;
     }
@@ -391,9 +389,6 @@ GAME_PAGE_STYLE = """
                     url('/app/static/game-page-bg.png') left top / 100vw 100vh no-repeat !important;
         backdrop-filter: blur(2px);
         border-right: 1px solid rgba(255, 226, 204, .08) !important;
-    }
-    [data-testid="stSidebarCollapseButton"], [data-testid="stSidebarHeader"] {
-        display: none !important;
     }
     [data-testid="stMain"], [data-testid="stMainBlockContainer"] {
         background: transparent !important;
@@ -656,12 +651,12 @@ GAME_PAGE_STYLE = """
         text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
     }
     @media (max-width: 1000px) {
-        [data-testid="stSidebar"] { width: 300px !important; min-width: 300px !important; }
+        [data-testid="stSidebar"]:not([data-collapsed="true"]) { width: 300px !important; min-width: 300px !important; }
         .block-container { padding: 3vh 1.5vw !important; }
         [data-testid="stTabs"] [data-baseweb="tab-panel"] { padding: .7rem !important; }
     }
     @media (max-width: 720px) {
-        [data-testid="stSidebar"] { width: 100vw !important; min-width: 100vw !important; }
+        [data-testid="stSidebar"]:not([data-collapsed="true"]) { width: min(90vw, 300px) !important; min-width: min(90vw, 300px) !important; }
         [data-testid="stSidebar"] > div:first-child { position: relative !important; }
     }
 </style>
@@ -674,6 +669,7 @@ def init_game_state():
         "selected_difficulty": "🟡 Medium (60s)",
         "game_active": False,
         "game_over": False,
+        "finished_remaining": None,
         "cinema_mode": False,
         "start_time": None,
         "score": 0,
@@ -692,7 +688,8 @@ init_game_state()
 def reset_round(start=True):
     st.session_state.game_active = start
     st.session_state.game_over = False
-    st.session_state.start_time = time.time() if start else None
+    st.session_state.finished_remaining = None
+    st.session_state.start_time = time.monotonic() if start else None
     st.session_state.score = 0
     st.session_state.found_indices = set()
     st.session_state.wrong_clicks = []
@@ -700,11 +697,20 @@ def reset_round(start=True):
     st.session_state.last_click = None
     st.session_state.reveal_all = False
 
-def decode_image_bytes(file_bytes):
-    image = cv2.imdecode(np.frombuffer(file_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
-    if image is None:
-        raise ValueError("The selected PNG could not be decoded.")
-    return image
+def seconds_remaining(limit):
+    if st.session_state.finished_remaining is not None:
+        return st.session_state.finished_remaining
+    if not st.session_state.game_active or st.session_state.start_time is None:
+        return limit
+    return max(0, ceil(limit - (time.monotonic() - st.session_state.start_time)))
+
+
+@st.fragment(run_every=1)
+def countdown(limit):
+    remaining = seconds_remaining(limit)
+    if remaining == 0 and not st.session_state.game_over:
+        st.rerun()
+    st.metric("Time Left", f"{remaining}s")
 
 
 def parse_truth_boxes(raw_value, width, height):
@@ -725,10 +731,10 @@ def parse_truth_boxes(raw_value, width, height):
 
 
 @st.cache_data(show_spinner="Running preprocessing and V3 difference detection…")
-def cached_detection(image_a_bytes, image_b_bytes, min_region_area):
-    image_a = decode_image_bytes(image_a_bytes)
-    image_b = decode_image_bytes(image_b_bytes)
-    return detect_game_pair(image_a, image_b, min_region_area=min_region_area)
+def cached_detection(image_a_bytes, image_b_bytes):
+    image_a = decode_png(image_a_bytes)
+    image_b = decode_png(image_b_bytes)
+    return detect_game_pair(image_a, image_b)
 
 # ==========================================
 # PAGE 1: CLEAN & FUN STARTING LOBBY
@@ -815,7 +821,8 @@ test_pair_dirs = (
            if path.is_dir() and (path / "image_a.png").is_file() and (path / "image_b.png").is_file())
     if test_pairs_root.exists() else []
 )
-source_choices = ["Upload a PNG pair"]
+demo_pairs = ("01-bird", "02-park", "04-big-ben", "05-harbor", "09-underwater")
+source_choices = ["Upload a PNG pair", "Choose a demonstration pair"]
 if test_pair_dirs:
     source_choices.append("Choose an unseen test pair")
 file1 = file2 = None
@@ -826,11 +833,19 @@ with st.sidebar.container(key="game_upload_card"):
         st.radio("Image source", source_choices, label_visibility="collapsed")
         if len(source_choices) > 1 else source_choices[0]
     )
-    if source_mode == "Choose an unseen test pair":
-        pair_name = st.selectbox("Unseen test pair", [path.name for path in test_pair_dirs])
-        pair_dir = test_pairs_root / pair_name
-        image_a_bytes = (pair_dir / "image_a.png").read_bytes()
-        image_b_bytes = (pair_dir / "image_b.png").read_bytes()
+    if source_mode != "Upload a PNG pair":
+        if source_mode == "Choose a demonstration pair":
+            pair_name = st.selectbox("Demonstration pair", demo_pairs)
+            pair_dir = project_root / "data" / "pairs" / pair_name
+        else:
+            pair_name = st.selectbox("Unseen test pair", [path.name for path in test_pair_dirs])
+            pair_dir = test_pairs_root / pair_name
+        try:
+            image_a_bytes = (pair_dir / "image_a.png").read_bytes()
+            image_b_bytes = (pair_dir / "image_b.png").read_bytes()
+        except OSError:
+            image_a_bytes = image_b_bytes = None
+            st.error("The selected image pair could not be opened.")
     else:
         file1 = st.file_uploader("Image A", type=["png"], key="upload_image_a")
         file2 = st.file_uploader("Image B", type=["png"], key="upload_image_b")
@@ -840,7 +855,7 @@ with st.sidebar.container(key="game_upload_card"):
 with st.sidebar.container(key="game_detection_card"):
     st.markdown('<div class="game-section-label">Detection</div>', unsafe_allow_html=True)
     st.caption("V3 R166 detects changes automatically and groups them into clickable regions.")
-    st.caption(f"Minimum candidate area: {cfg['min_area']} pixels")
+    st.caption("Region processing uses the same settings at every difficulty.")
 if st.sidebar.button("‹  HOME", width="content", key="game_home"):
     st.session_state.page = "start"
     st.rerun()
@@ -855,18 +870,29 @@ st.markdown(f"""
 has_image_pair = image_a_bytes is not None and image_b_bytes is not None
 round_signature = None
 if has_image_pair:
-    round_signature = hashlib.sha256(
-        image_a_bytes + image_b_bytes + str(cfg["min_area"]).encode("ascii")
-    ).hexdigest()
+    round_signature = (hashlib.sha256(image_a_bytes).hexdigest(),
+                       hashlib.sha256(image_b_bytes).hexdigest(), difficulty)
     if st.session_state.get("round_signature") != round_signature:
         st.session_state.round_signature = round_signature
         reset_round(start=False)
+
+results = None
+if has_image_pair:
+    try:
+        results = cached_detection(image_a_bytes, image_b_bytes)
+    except (ValueError, TypeError, OSError, cv2.error) as error:
+        st.error(str(error))
+    if results is not None and not results["boxes"]:
+        st.info("No differences were detected. Choose another image pair to start a round.")
+else:
+    st.session_state.round_signature = None
+    reset_round(start=False)
 
 start_game_col, cinema_view_col, _spacer = st.columns([1.1, 1.35, 3.5])
 with start_game_col:
     if st.button(
         "▶ START GAME", key="arena_start_game", width="content", type="primary",
-        disabled=not has_image_pair,
+        disabled=results is None or not results["boxes"],
     ):
         reset_round()
         st.rerun()
@@ -897,10 +923,7 @@ if image_a_bytes is None or image_b_bytes is None:
         st.caption("Detection maps and quantitative analysis will appear here after an image pair is loaded.")
     st.stop()
 
-try:
-    results = cached_detection(image_a_bytes, image_b_bytes, cfg["min_area"])
-except (ValueError, TypeError, OSError) as error:
-    st.error(str(error))
+if results is None:
     st.stop()
 
 img1_bgr = results["image_a"]
@@ -919,8 +942,8 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
         )
         if st.button("Save original PNG pair", width="stretch", key="save_test_pair"):
             try:
-                source_a = decode_image_bytes(image_a_bytes)
-                source_b = decode_image_bytes(image_b_bytes)
+                source_a = decode_png(image_a_bytes)
+                source_b = decode_png(image_b_bytes)
                 if source_a.shape != source_b.shape:
                     raise ValueError("Image A and Image B must have identical dimensions before saving.")
                 if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", new_pair_id.strip()):
@@ -930,7 +953,6 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
                     raise FileExistsError("Ground-truth annotations already exist for that pair name.")
                 saved_dir = save_independent_pair(
                     test_pairs_root, new_pair_id.strip(), image_a_bytes, image_b_bytes,
-                    valid_overlap=results["valid_overlap"],
                 )
                 if truth_boxes:
                     from evaluation.annotation_data import Annotation, Case, save as save_annotation
@@ -946,6 +968,7 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
                     annotation_case = Case(
                         new_pair_id.strip(), saved_dir,
                         project_root / "data" / "independent_test" / "annotations" / new_pair_id.strip(),
+                        integrated=True,
                     )
                     save_annotation(
                         annotation_case,
@@ -962,7 +985,7 @@ if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not Non
 tab_game, tab_tech = st.tabs(["🎮 Playable Detective Game", "🔬 DIP Pipeline & Technical Analysis"])
 
 with tab_game:
-    ctrl_col1, ctrl_col2, ctrl_col3 = st.columns([1, 1, 1.2])
+    ctrl_col1, ctrl_col2 = st.columns(2)
     with ctrl_col1:
         hint_disabled = not st.session_state.game_active or st.session_state.game_over or len(st.session_state.found_indices) == total_diffs
         if st.button(f"💡 Hint (-{cfg['hint_cost']} pts)", disabled=hint_disabled, width="stretch"):
@@ -974,26 +997,19 @@ with tab_game:
     with ctrl_col2:
         if st.button("👁️ Reveal Answers", width="stretch"):
             st.session_state.reveal_all = True
+            st.session_state.finished_remaining = seconds_remaining(cfg["time_limit"])
             st.session_state.game_over = True
             st.rerun()
-    with ctrl_col3:
-        if st.session_state.game_active and not st.session_state.game_over:
-            if st.button("⏱️ Refresh Timer", width="stretch"):
-                st.rerun()
-
-    # Timer & Win/Loss Logic
-    time_left = cfg["time_limit"]
-    if st.session_state.game_active and st.session_state.start_time is not None:
-        if not st.session_state.game_over:
-            elapsed = int(time.time() - st.session_state.start_time)
-            time_left = max(0, cfg["time_limit"] - elapsed)
-            if time_left == 0:
-                st.session_state.game_over = True
-                st.session_state.reveal_all = True
+    time_left = seconds_remaining(cfg["time_limit"])
+    if time_left == 0 and st.session_state.game_active and not st.session_state.game_over:
+        st.session_state.finished_remaining = 0
+        st.session_state.game_over = True
+        st.session_state.reveal_all = True
 
     if st.session_state.game_active and total_diffs > 0 and len(st.session_state.found_indices) == total_diffs and not st.session_state.game_over:
         time_bonus = time_left * 5
         st.session_state.score += time_bonus
+        st.session_state.finished_remaining = time_left
         st.session_state.game_over = True
         st.balloons()
         st.success(f"🎉 Case Solved! All {total_diffs} differences found! Time Bonus: +{time_bonus} pts")
@@ -1004,7 +1020,11 @@ with tab_game:
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Score", f"{st.session_state.score} pts")
     m2.metric("Found", f"{len(st.session_state.found_indices)} / {total_diffs}")
-    m3.metric("Time Left", f"{time_left}s")
+    with m3:
+        if st.session_state.game_active and not st.session_state.game_over:
+            countdown(cfg["time_limit"])
+        else:
+            st.metric("Time Left", f"{time_left}s")
     m4.metric("Rank", difficulty.split(" ")[1])
 
     st.divider()
@@ -1058,7 +1078,7 @@ with tab_game:
     with col_right:
         st.subheader("Image B · Click each difference")
         pil_img2 = Image.fromarray(cv2.cvtColor(disp_img2, cv2.COLOR_BGR2RGB))
-        coords = streamlit_image_coordinates(pil_img2, width=image_width, key="game_canvas")
+        coords = streamlit_image_coordinates(pil_img2, use_column_width=True, key="game_canvas")
 
         if coords is not None and st.session_state.game_active and not st.session_state.game_over:
             click_tuple = (coords["x"], coords["y"])
@@ -1089,7 +1109,7 @@ with tab_game:
 
 with tab_tech:
     st.subheader("Integrated preprocessing and V3 detection")
-    st.caption("Naz’s preprocessing runs before the fixed V3 R166 detector. Candidate boxes come from connected components in its mask.")
+    st.caption("Naz’s preprocessing runs before the fixed V3 R166 detector. Clickable regions come from Sümeyra’s Region Processing module.")
 
     t1, t2, t3 = st.columns(3)
     with t1:
@@ -1114,7 +1134,7 @@ with tab_tech:
     q1, q2, q3 = st.columns(3)
     q1.metric("Detected Difference Regions", total_diffs)
     q2.metric("Changed Pixel Ratio", f"{change_ratio:.2f}%")
-    q3.metric("Minimum Candidate Area", f"{cfg['min_area']} px")
+    q3.metric("Final LAB Threshold", f"{results['final_threshold']:.2f}")
     st.caption(
         f"Alignment: {results['alignment_method']} · "
         f"V3 threshold: {results['final_threshold']:.2f} LAB · "

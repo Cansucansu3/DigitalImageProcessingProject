@@ -1,6 +1,6 @@
 """End-to-end test: raw image pair -> Naz preprocessing -> Seray V3 -> Region Processing.
 
-Runs the PATCHED gameplay.detect_game_pair (region_processing/integration_patch/gameplay.py)
+Runs the active integration.gameplay.detect_game_pair used by Streamlit
 inside a checkout of the team repository, so masks are generated automatically
 (not read from the V3 handoff PNGs).
 
@@ -12,8 +12,8 @@ PATH_TO_TEAM_REPO = a checkout of Cansucansu3/DigitalImageProcessingProject
 (needs dip_project/, difference_detection/ and data/pairs/).
 """
 import argparse
-import importlib.util
 import sys
+from time import perf_counter
 from pathlib import Path
 
 import cv2
@@ -23,25 +23,16 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 
 
-def load_patched_gameplay(repo):
-    sys.path.insert(0, str(repo))        # dip_project, difference_detection
-    sys.path.insert(0, str(PROJECT))     # region_processing
-    spec = importlib.util.spec_from_file_location(
-        "patched_gameplay", HERE / "integration_patch" / "gameplay.py")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", default=PROJECT, type=Path,
                         help="team repository root (default: the folder containing region_processing)")
     parser.add_argument("--handoff", default=None, type=Path)
-    parser.add_argument("--min-region-area", type=int, default=60, help="game difficulty (60/200/500)")
+    parser.add_argument("--min-region-area", type=int, default=None, help="diagnostic area override (default: active game settings)")
     args = parser.parse_args()
 
-    gameplay = load_patched_gameplay(args.repo.resolve())
+    sys.path.insert(0, str(args.repo.resolve()))
+    from integration import gameplay
     from region_processing.evaluate_v3 import load_pair, box_metrics, rates, default_handoff
     if args.handoff is None:
         args.handoff = default_handoff()
@@ -59,7 +50,9 @@ def main():
             all_ok = False
             continue
 
+        start = perf_counter()
         result = gameplay.detect_game_pair(a, b, min_region_area=args.min_region_area)
+        latency_ms = (perf_counter() - start) * 1_000
         boxes = result["boxes"]
 
         # Format checks: exactly what app.py expects
@@ -79,6 +72,7 @@ def main():
         live = (result["binary_mask"] > 0)
         same = int(np.count_nonzero(live != (stored_mask > 0)))
 
+        assert same == 0, f"{name}: V3 differs from published mask"
         if control:
             ok = len(boxes) == 0
             all_ok &= ok
@@ -89,7 +83,7 @@ def main():
         TP += m["tp"]; FP += m["fp_unmatched"] + m["fp_duplicates"]; FN += m["fn"]
         print(f"{name:18s} boxes {len(boxes):2d}  found {m['tp']:2d}/{len(truth):2d}  "
               f"FP {m['fp_unmatched']}+{m['fp_duplicates']}dup  missed {m['missed'] or '-'}  "
-              f"| live V3 mask differs from handoff in {same} px  ({result['alignment_method']})")
+              f"| live V3 mask differs from handoff in {same} px  ({result['alignment_method']}, {latency_ms:.1f} ms)")
 
     p, r, f = rates(TP, FP, FN)
     print(f"\nEND-TO-END (min_region_area={args.min_region_area}): found {TP}/{TP + FN}, "

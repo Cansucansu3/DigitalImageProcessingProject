@@ -1,4 +1,4 @@
-﻿"""Run the integrated preprocessing and selected LAB detector."""
+﻿"""Historical V1 export CLI. For the final V3 game run: python -m streamlit run app.py."""
 import argparse
 from pathlib import Path
 

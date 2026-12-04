@@ -56,8 +56,25 @@ def dataset(split, root=ROOT):
     if split != "independent":
         raise ValueError(f"Unknown data split: {split}")
     base = root / "data/independent_test"
-    return [Case(path.name, path, base / "annotations" / path.name)
-            for path in sorted((base / "pairs").glob("*")) if path.is_dir()]
+    cases = []
+    for path in sorted((base / "pairs").glob("*")):
+        if not path.is_dir() or path.name.startswith("."):
+            continue
+        metadata_path = path / "preprocessing.json"
+        if not metadata_path.is_file():
+            raise ValueError(f"{path.name}: missing preprocessing snapshot. Re-save the original pair.")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        case = Case(path.name, path, base / "annotations" / path.name, integrated=True)
+        a, _ = case.images()
+        if (metadata.get("schema_version") != 1 or metadata.get("coordinate_frame") != "image_a"
+                or metadata.get("shape") != list(a.shape)):
+            raise ValueError(f"{path.name}: invalid preprocessing metadata")
+        case.valid_mask(a.shape[:2])
+        for name in ("image_a.png", "image_b.png"):
+            if fingerprint(path / name) != metadata.get("raw_sha256", {}).get(name):
+                raise ValueError(f"{path.name}: {name} differs from the preprocessing input")
+        cases.append(case)
+    return cases
 
 
 def next_region_id(actions):
