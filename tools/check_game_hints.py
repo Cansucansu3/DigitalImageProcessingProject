@@ -76,7 +76,7 @@ def easy_displacement(browser, url):
     page.set_viewport_size({"width": 1510, "height": 970})
     page.locator(".st-key-toggle_cinema_view button").click()
     page.get_by_role("combobox").click()
-    page.get_by_role("option", name="02-park").click()
+    page.get_by_role("option", name="A Walk in the Park").click()
     expect(page.get_by_text("Hints remaining: 5", exact=False)).to_be_visible()
     expect(page.locator(".st-key-request_hint button")).to_be_disabled()
     expect(frame.locator(".hint")).to_have_count(0)

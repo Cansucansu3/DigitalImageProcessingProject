@@ -79,7 +79,9 @@ def check_game(page, url, screenshots):
                 inputs.nth(index).set_input_files(ROOT / "data/pairs" / name / f"image_{side}.png")
         else:
             page.get_by_role("combobox").click()
-            page.get_by_role("option", name=name).click()
+            labels = {"04-big-ben": "London Calling", "01-bird": "The Little Bird",
+                      "09-underwater": "Under the Sea"}
+            page.get_by_role("option", name=labels[name]).click()
         check_pair(page, frame, panels, start, name, screenshots)
 
 

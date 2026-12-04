@@ -843,6 +843,22 @@ test_pair_dirs = (
     if test_pairs_root.exists() else []
 )
 demo_pairs = ("01-bird", "02-park", "04-big-ben", "05-harbor", "09-underwater")
+demo_labels = {
+    "01-bird": "🐦 The Little Bird",
+    "02-park": "🌳 A Walk in the Park",
+    "04-big-ben": "🕰️ London Calling",
+    "05-harbor": "⚓ Harbor View",
+    "09-underwater": "🐠 Under the Sea",
+}
+
+
+def demonstration_label(pair_id):
+    if pair_id in demo_labels:
+        return demo_labels[pair_id]
+    slug = re.sub(r"^\d+[-_]+", "", pair_id)
+    return re.sub(r"[-_]+", " ", slug).strip().title() or pair_id
+
+
 source_choices = ["Upload a PNG pair", "Choose a demonstration pair"]
 if test_pair_dirs:
     source_choices.append("Choose an unseen test pair")
@@ -856,7 +872,7 @@ with st.sidebar.container(key="game_upload_card"):
     )
     if source_mode != "Upload a PNG pair":
         if source_mode == "Choose a demonstration pair":
-            pair_name = st.selectbox("Demonstration pair", demo_pairs)
+            pair_name = st.selectbox("Demonstration pair", demo_pairs, format_func=demonstration_label)
             pair_dir = project_root / "data" / "pairs" / pair_name
         else:
             pair_name = st.selectbox("Unseen test pair", [path.name for path in test_pair_dirs])
