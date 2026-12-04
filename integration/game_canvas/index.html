@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot-the-Difference image pair</title>
+<style>
+  body { margin: 0; overflow: hidden; }
+  #pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1.5vw, 24px); }
+  figure { margin: 0; min-width: 0; }
+  figcaption {
+    color: #fff5eb;
+    font: 600 clamp(1rem, 2.5vw, 1.3rem) Georgia, serif;
+    line-height: 1.4;
+    margin-bottom: .45rem;
+  }
+  .panel { position: relative; overflow: hidden; }
+  img { width: 100%; height: auto; display: block; user-select: none; }
+  .active img { cursor: crosshair; }
+  .markers { position: absolute; inset: 0; pointer-events: none; }
+  .marker {
+    position: absolute; box-sizing: border-box; aspect-ratio: 1;
+    border: 3px solid var(--mark); border-radius: 50%;
+    transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #170b0b, inset 0 0 0 1px #170b0b;
+    background: color-mix(in srgb, var(--mark) 12%, transparent);
+  }
+  .found { --mark: #32e78f; }
+  .missed { --mark: #ff6a6a; }
+</style>
+</head>
+<body>
+<div id="pair">
+  <figure><figcaption>Image A</figcaption><div class="panel">
+    <img id="image-a" alt="Image A, reference" draggable="false"><div class="markers" aria-hidden="true"></div>
+  </div></figure>
+  <figure><figcaption>Image B</figcaption><div class="panel">
+    <img id="image-b" alt="Image B, aligned to Image A" draggable="false"><div class="markers" aria-hidden="true"></div>
+  </div></figure>
+</div>
+<script>
+  const pair = document.getElementById("pair");
+  const panels = ["a", "b"].map(side => ({side, image: document.getElementById("image-" + side)}));
+  let active = false;
+  let sequence = 0;
+  let lastHeight = -1;
+
+  function send(type, payload = {}) {
+    window.parent.postMessage({isStreamlitMessage: true, type, ...payload}, "*");
+  }
+
+  new ResizeObserver(() => {
+    const height = Math.ceil(pair.getBoundingClientRect().height);
+    if (height !== lastHeight) {
+      lastHeight = height;
+      send("streamlit:setFrameHeight", {height});
+    }
+  }).observe(pair);
+
+  for (const {side, image} of panels) {
+    image.addEventListener("click", event => {
+      if (!active) return;
+      const {left, top, width, height} = image.getBoundingClientRect();
+      send("streamlit:setComponentValue", {dataType: "json", value: {
+        id: performance.timeOrigin + "/" + (++sequence),
+        side, x: event.clientX - left, y: event.clientY - top, width, height
+      }});
+    });
+  }
+
+  window.addEventListener("message", ({source, data}) => {
+    if (source !== window.parent || data?.type !== "streamlit:render") return;
+    const {images, markers, enabled, width, height} = data.args;
+    active = enabled && !data.disabled;
+    pair.classList.toggle("active", active);
+    for (const {side, image} of panels) {
+      image.width = width;
+      image.height = height;
+      if (image.src !== images[side]) image.src = images[side];
+      const layer = image.nextElementSibling;
+      layer.replaceChildren(...markers.map(mark => {
+        const circle = document.createElement("span");
+        circle.className = "marker " + mark.kind;
+        circle.dataset.regionId = mark.id;
+        circle.style.left = mark.x + "%";
+        circle.style.top = mark.y + "%";
+        circle.style.width = "clamp(26px, " + mark.diameter + "%, 92px)";
+        return circle;
+      }));
+    }
+  });
+  send("streamlit:componentReady", {apiVersion: 1});
+</script>
+</body>
+</html>

@@ -93,7 +93,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Open the local URL printed by Streamlit. Select Easy (90 s), Medium (60 s), or Hard (45 s), then enter the arena. Choose **Choose a demonstration pair** and select Bird, Park, Big Ben, Harbor or Underwater. Alternatively upload two same-size PNGs. The game computes live targets and enables Start once it finds at least one. Click changes on Image B, which is displayed in Image A coordinates. A round supports hints, score penalties, answer reveal, restart and an automatically updating timer. Difficulty changes timing and points, with the same detected regions across modes.
+Open the local URL printed by Streamlit. Select Easy (90 s), Medium (60 s), or Hard (45 s), then enter the arena. Choose **Choose a demonstration pair** and select Bird, Park, Big Ben, Harbor or Underwater. Alternatively upload two same-size PNGs. The game computes live targets and enables Start once it finds at least one. Click changes on either image. Both panels show the same aspect ratio and use the coordinates of Image A, with Image B already aligned to A. A discovery marks both panels and earns points once. Click tolerance is defined in display pixels, separate from stored evaluation boxes. Green circles show discoveries, red circles identify missed targets after reveal or timeout, and a wrong-click notice is temporary. A round supports hints, score penalties, answer reveal, restart and an automatically updating timer. Difficulty changes timing and points, with the same detected regions across modes.
 
 Sümeyra’s active region stage runs on the live V3 binary mask and valid overlap. It joins nearby fragments, removes noise and border slivers, and emits clickable rectangles with half-open bounds. See [Region Processing](region_processing/README.md) for its defaults. The winter lobby and visual design use the assets under `static/` and settings under `.streamlit/`.
 
@@ -102,6 +102,15 @@ Run the complete suite and the real-image evaluator from the same environment:
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe region_processing/test_full_pipeline.py
+```
+
+### Optional Chrome regression
+
+With Streamlit running, install Playwright into the test environment and point the browser regression at the local game. The script checks both panels on Big Ben, Bird, Underwater, and an uploaded Dollhouse pair.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install playwright
+.\.venv\Scripts\python.exe tools/check_game_canvas.py --chrome 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 ```
 
 ### Save an independent evaluation sample

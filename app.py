@@ -1,3 +1,4 @@
+import base64
 import streamlit as st
 import cv2
 import numpy as np
@@ -7,9 +8,9 @@ import json
 import hashlib
 import re
 from pathlib import Path
-from PIL import Image
-from streamlit_image_coordinates import streamlit_image_coordinates
+from streamlit.components.v1 import declare_component
 from integration.gameplay import decode_png, detect_game_pair, save_independent_pair
+from integration.game_interaction import feedback_markers, score_click
 
 st.set_page_config(
     page_title="Visual Detective Battle - CS4007",
@@ -127,6 +128,16 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- DIFFICULTY CONFIGURATION ---
+game_canvas = declare_component(
+    "recognition_pair", path=str(Path(__file__).resolve().parent / "integration" / "game_canvas")
+)
+
+
+@st.cache_data(max_entries=16, show_spinner=False)
+def canvas_png(image):
+    return "data:image/png;base64," + base64.b64encode(cv2.imencode(".png", image)[1]).decode("ascii")
+
+
 DIFFICULTY_SETTINGS = {
     "🟢 Easy (90s)": {
         "time_limit": 90,
@@ -674,9 +685,10 @@ def init_game_state():
         "start_time": None,
         "score": 0,
         "found_indices": set(),
-        "wrong_clicks": [],
-        "hint_box_idx": None,
+        "wrong_click_notice": False,
+        "hint_text": None,
         "last_click": None,
+        "round_generation": 0,
         "reveal_all": False,
     }
     for key, val in defaults.items():
@@ -692,8 +704,9 @@ def reset_round(start=True):
     st.session_state.start_time = time.monotonic() if start else None
     st.session_state.score = 0
     st.session_state.found_indices = set()
-    st.session_state.wrong_clicks = []
-    st.session_state.hint_box_idx = None
+    st.session_state.wrong_click_notice = False
+    st.session_state.hint_text = None
+    st.session_state.round_generation += 1
     st.session_state.last_click = None
     st.session_state.reveal_all = False
 
@@ -991,7 +1004,10 @@ with tab_game:
         if st.button(f"💡 Hint (-{cfg['hint_cost']} pts)", disabled=hint_disabled, width="stretch"):
             unfound = [i for i in range(total_diffs) if i not in st.session_state.found_indices]
             if unfound:
-                st.session_state.hint_box_idx = unfound[0]
+                _, _, width, height = boxes[unfound[0]]
+                relative_size = (width * height) / (img1_bgr.shape[0] * img1_bgr.shape[1])
+                size = "small" if relative_size < 0.004 else "larger"
+                st.session_state.hint_text = f"One remaining difference is a {size} detail."
                 st.session_state.score = max(0, st.session_state.score - cfg["hint_cost"])
                 st.rerun()
     with ctrl_col2:
@@ -1029,85 +1045,46 @@ with tab_game:
 
     st.divider()
 
-    # --- PREPARE DISPLAY IMAGES & ANNOTATIONS ---
-    orig_h, orig_w = img1_bgr.shape[:2]
-    if st.session_state.cinema_mode:
-        DISPLAY_WIDTH = orig_w
-        scale = 1.0
-        disp_img1 = img1_bgr.copy()
-        disp_img2 = results["image_b"].copy()
-        image_width = "stretch"
-    else:
-        DISPLAY_WIDTH = 560
-        scale = DISPLAY_WIDTH / float(orig_w)
-        display_h = int(orig_h * scale)
-        disp_img1 = cv2.resize(img1_bgr, (DISPLAY_WIDTH, display_h))
-        disp_img2 = cv2.resize(results["image_b"], (DISPLAY_WIDTH, display_h)).copy()
-        image_width = DISPLAY_WIDTH
-
-    # Draw Found Boxes (Green)
-    for idx in st.session_state.found_indices:
-        bx, by, bw, bh = [int(v * scale) for v in boxes[idx]]
-        cv2.rectangle(disp_img2, (bx, by), (bx + bw, by + bh), (0, 230, 118), 3)
-
-    # Draw Hint Spotlight (Gold circle around unfound box center)
-    if st.session_state.hint_box_idx is not None and st.session_state.hint_box_idx not in st.session_state.found_indices:
-        hx, hy, hw, hh = [int(v * scale) for v in boxes[st.session_state.hint_box_idx]]
-        center = (hx + hw // 2, hy + hh // 2)
-        radius = max(hw, hh) // 2 + 20
-        cv2.circle(disp_img2, center, radius, (0, 215, 255), 3)
-
-    # Draw Missed Boxes on Reveal / Game Over (Red)
+    if st.session_state.hint_text and not st.session_state.game_over:
+        st.info(st.session_state.hint_text)
+    if st.session_state.wrong_click_notice:
+        st.toast(f"That was not a difference. Penalty: up to {cfg['miss_penalty']} points.")
+        st.session_state.wrong_click_notice = False
     if st.session_state.reveal_all:
-        for idx, box in enumerate(boxes):
-            if idx not in st.session_state.found_indices:
-                bx, by, bw, bh = [int(v * scale) for v in box]
-                cv2.rectangle(disp_img2, (bx, by), (bx + bw, by + bh), (0, 0, 255), 3)
+        st.caption("Green circles mark found differences. Red circles mark missed differences.")
+    else:
+        st.caption("Click a difference on either image. Each discovery is marked on both.")
 
-    # Draw Wrong Click Markers (Red X)
-    for (wx, wy) in st.session_state.wrong_clicks[-5:]:
-        dx, dy = int(wx * scale), int(wy * scale)
-        cv2.drawMarker(disp_img2, (dx, dy), (0, 0, 255), markerType=cv2.MARKER_TILTED_CROSS, markerSize=16, thickness=2)
-
-    # Side-by-Side Game Arena
-    col_left, col_right = st.columns(2)
-    with col_left:
-        st.subheader("Image A")
-        st.image(cv2.cvtColor(disp_img1, cv2.COLOR_BGR2RGB), width=image_width, alt="Reference image A")
-
-    with col_right:
-        st.subheader("Image B · Click each difference")
-        pil_img2 = Image.fromarray(cv2.cvtColor(disp_img2, cv2.COLOR_BGR2RGB))
-        coords = streamlit_image_coordinates(pil_img2, use_column_width=True, key="game_canvas")
-
-        if coords is not None and st.session_state.game_active and not st.session_state.game_over:
-            click_tuple = (coords["x"], coords["y"])
-            if click_tuple != st.session_state.last_click:
-                st.session_state.last_click = click_tuple
-                rendered_width = coords.get("width", DISPLAY_WIDTH)
-                click_scale = rendered_width / float(orig_w)
-                orig_cx = int(coords["x"] / click_scale)
-                orig_cy = int(coords["y"] / click_scale)
-
-                hit_idx = None
-                for idx, (bx, by, bw, bh) in enumerate(boxes):
-                    if bx <= orig_cx < bx + bw and by <= orig_cy < by + bh:
-                        hit_idx = idx
-                        break
-
-                if hit_idx is not None:
-                    if hit_idx not in st.session_state.found_indices:
-                        st.session_state.found_indices.add(hit_idx)
-                        st.session_state.score += cfg["hit_points"]
-                        if st.session_state.hint_box_idx == hit_idx:
-                            st.session_state.hint_box_idx = None
-                        st.rerun()
-                else:
-                    st.session_state.wrong_clicks.append((orig_cx, orig_cy))
-                    st.session_state.score = max(0, st.session_state.score - cfg["miss_penalty"])
-                    st.rerun()
+    # Both panels use native-size BGR data in Image A's registered coordinate frame.
+    # The browser reports actual CSS dimensions; no second warp is needed for B.
+    height, width = img1_bgr.shape[:2]
+    active = st.session_state.game_active and not st.session_state.game_over
+    event = game_canvas(
+        images={"a": canvas_png(img1_bgr), "b": canvas_png(img2_bgr)},
+        markers=feedback_markers(boxes, st.session_state.found_indices,
+                                 st.session_state.reveal_all, img1_bgr.shape),
+        enabled=active, height=height, width=width,
+        key=f"game_canvas_{st.session_state.round_generation}", default=None,
+    )
+    if active and isinstance(event, dict) and isinstance(event.get("id"), str):
+        if event["id"] != st.session_state.last_click:
+            st.session_state.last_click = event["id"]
+            found, score, outcome = score_click(
+                event, img1_bgr.shape, boxes, st.session_state.found_indices,
+                st.session_state.score, hit_points=cfg["hit_points"], miss_penalty=cfg["miss_penalty"],
+            )
+            if outcome in ("found", "miss"):
+                st.session_state.found_indices = found
+                st.session_state.score = score
+                st.session_state.wrong_click_notice = outcome == "miss"
+                if outcome == "found":
+                    st.session_state.hint_text = None
+                st.rerun()
 
 with tab_tech:
+    if st.session_state.game_active and not st.session_state.game_over:
+        st.caption("Detection maps are available after the round.")
+        st.stop()
     st.subheader("Integrated preprocessing and V3 detection")
     st.caption("Naz’s preprocessing runs before the fixed V3 R166 detector. Clickable regions come from Sümeyra’s Region Processing module.")
 
@@ -1138,5 +1115,5 @@ with tab_tech:
     st.caption(
         f"Alignment: {results['alignment_method']} · "
         f"V3 threshold: {results['final_threshold']:.2f} LAB · "
-        f"Grouped with a 5×5 close operation"
+        f"Grouped with Region Processing"
     )
