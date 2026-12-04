@@ -57,29 +57,33 @@ def hit_region(event, shape, boxes):
     return min(candidates)[2] if candidates else None
 
 
-def score_click(event, shape, boxes, found, score, *, hit_points, miss_penalty):
+def score_click(event, shape, boxes, found, score, *, hit_points, miss_penalty, target_ids=None):
     """Resolve gameplay identically for either panel using shared region IDs."""
     if PanelClick.from_event(event) is None:
         return found, score, "ignored"
     index = hit_region(event, shape, boxes)
     if index is None:
         return found, max(0, score - miss_penalty), "miss"
+    index = index if target_ids is None else target_ids[index]
     if index in found:
         return found, score, "duplicate"
     return found | {index}, score + hit_points, "found"
 
 
-def feedback_markers(boxes, found, reveal, shape):
+def feedback_markers(boxes, found, reveal, shape, *, target_ids=None):
     """Presentation only: normalized circles with a browser-side CSS size clamp."""
     height, width = shape[:2]
+    if target_ids is None:
+        target_ids = range(len(boxes))
     return [
         {
             "id": index,
+            "target_id": target_id,
             "x": 100 * (x + w / 2) / width,
             "y": 100 * (y + h / 2) / height,
             "diameter": 100 * hypot(w, h) / width,
-            "kind": "found" if index in found else "missed",
+            "kind": "found" if target_id in found else "missed",
         }
-        for index, (x, y, w, h) in enumerate(boxes)
-        if index in found or reveal
+        for index, ((x, y, w, h), target_id) in enumerate(zip(boxes, target_ids))
+        if target_id in found or reveal
     ]

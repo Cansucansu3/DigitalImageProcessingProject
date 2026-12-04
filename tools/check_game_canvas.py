@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from integration.game_interaction import hit_region
+from integration.game_targets import gameplay_target_ids
 from integration.gameplay import decode_png, detect_game_pair
 
 PAIRS = ("04-big-ben", "01-bird", "09-underwater", "06-dollhouse")
@@ -85,7 +86,8 @@ def check_game(page, url, screenshots):
 def check_pair(page, frame, panels, start, name, screenshots):
     result = production_pair(name)
     shape, boxes = result["image_a"].shape, result["boxes"]
-    count = len(boxes)
+    target_ids = gameplay_target_ids(result["image_a"], result["image_b"], result["binary_mask"], boxes)
+    count = len(set(target_ids))
     expect(page.get_by_text(f"0 / {count}", exact=True)).to_be_visible()
     iframe = page.locator('iframe[title*="recognition_pair"]')
     page.wait_for_function("""size => {
@@ -131,22 +133,36 @@ def check_pair(page, frame, panels, start, name, screenshots):
             page.screenshot(path=str(screenshots / "big-ben-cinema.png"))
         for width in (1024, 430, 1920):
             page.set_viewport_size({"width": width, "height": 1000})
-            current = measure_panels(page, panels)
-            # Both iframe panels must have room all the way down after a resize.
+            # Streamlit forwards the viewport change to the iframe asynchronously.
             page.wait_for_function("""() => {
                 const iframe = document.querySelector('iframe[title*="recognition_pair"]');
-                return iframe && iframe.clientHeight + 1 >= iframe.contentDocument.querySelector('#pair').offsetHeight;
+                const pair = iframe?.contentDocument?.querySelector('#pair');
+                return pair && iframe.clientWidth >= innerWidth * 0.85
+                    && iframe.clientWidth <= innerWidth
+                    && iframe.clientHeight + 1 >= pair.offsetHeight;
             }""")
+            current = measure_panels(page, panels)
             if width == 430:
                 click_center(panels[0], shape, boxes[2])
                 expect(page.get_by_text(f"3 / {count}", exact=True)).to_be_visible()
             print(f"{name}: {width}px viewport, {current['width']:.2f}x{current['height']:.2f} panels")
         page.locator(".st-key-toggle_cinema_view button").click()
         expect(page.get_by_role("button", name="EXPAND IMAGES", exact=False)).to_be_visible()
-    found_count = 3 if name == "04-big-ben" else 2
+    found_regions = 3 if name == "04-big-ben" else 2
+    if name == "01-bird":
+        target = next(target for target in target_ids if target_ids.count(target) == 2)
+        first, second = (index for index, value in enumerate(target_ids) if value == target)
+        click_center(panels[1], shape, boxes[second])
+        expect(page.get_by_text(f"3 / {count}", exact=True)).to_be_visible()
+        expect(frame.locator(f'.found[data-target-id="{target}"]')).to_have_count(4)
+        click_center(panels[0], shape, boxes[first])
+        expect(page.get_by_text("520 pts", exact=True)).to_be_visible()
+        expect(page.get_by_text(f"3 / {count}", exact=True)).to_be_visible()
+        found_regions = 4
+        print("01-bird: opposite displacement sites and panels share one scored target")
     page.get_by_role("button", name="Reveal Answers").click()
-    expect(frame.locator(".found")).to_have_count(2 * found_count)
-    expect(frame.locator(".missed")).to_have_count(2 * (count - found_count))
+    expect(frame.locator(".found")).to_have_count(2 * found_regions)
+    expect(frame.locator(".missed")).to_have_count(2 * (len(boxes) - found_regions))
     print(f"{name}: {desktop['width']:.2f}x{desktop['height']:.2f} desktop panels, scoring and markers PASS")
 
 

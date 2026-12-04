@@ -81,6 +81,7 @@
         const circle = document.createElement("span");
         circle.className = "marker " + mark.kind;
         circle.dataset.regionId = mark.id;
+        circle.dataset.targetId = mark.target_id;
         circle.style.left = mark.x + "%";
         circle.style.top = mark.y + "%";
         circle.style.width = "clamp(26px, " + mark.diameter + "%, 92px)";

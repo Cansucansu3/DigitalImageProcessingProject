@@ -11,6 +11,7 @@ from pathlib import Path
 from streamlit.components.v1 import declare_component
 from integration.gameplay import decode_png, detect_game_pair, save_independent_pair
 from integration.game_interaction import feedback_markers, score_click
+from integration.game_targets import gameplay_target_ids
 
 st.set_page_config(
     page_title="Visual Detective Battle - CS4007",
@@ -747,7 +748,11 @@ def parse_truth_boxes(raw_value, width, height):
 def cached_detection(image_a_bytes, image_b_bytes):
     image_a = decode_png(image_a_bytes)
     image_b = decode_png(image_b_bytes)
-    return detect_game_pair(image_a, image_b)
+    result = detect_game_pair(image_a, image_b)
+    result["target_ids"] = gameplay_target_ids(
+        result["image_a"], result["image_b"], result["binary_mask"], result["boxes"]
+    )
+    return result
 
 # ==========================================
 # PAGE 1: CLEAN & FUN STARTING LOBBY
@@ -942,7 +947,9 @@ if results is None:
 img1_bgr = results["image_a"]
 img2_bgr = results["image_b"]
 boxes = results["boxes"]
-total_diffs = len(boxes)
+target_ids = results["target_ids"]
+unique_targets = tuple(dict.fromkeys(target_ids))
+total_diffs = len(unique_targets)
 
 if source_mode == "Upload a PNG pair" and file1 is not None and file2 is not None:
     with st.sidebar.expander("Add this pair to the unseen test set"):
@@ -1002,7 +1009,7 @@ with tab_game:
     with ctrl_col1:
         hint_disabled = not st.session_state.game_active or st.session_state.game_over or len(st.session_state.found_indices) == total_diffs
         if st.button(f"💡 Hint (-{cfg['hint_cost']} pts)", disabled=hint_disabled, width="stretch"):
-            unfound = [i for i in range(total_diffs) if i not in st.session_state.found_indices]
+            unfound = [i for i in unique_targets if i not in st.session_state.found_indices]
             if unfound:
                 _, _, width, height = boxes[unfound[0]]
                 relative_size = (width * height) / (img1_bgr.shape[0] * img1_bgr.shape[1])
@@ -1062,7 +1069,7 @@ with tab_game:
     event = game_canvas(
         images={"a": canvas_png(img1_bgr), "b": canvas_png(img2_bgr)},
         markers=feedback_markers(boxes, st.session_state.found_indices,
-                                 st.session_state.reveal_all, img1_bgr.shape),
+                                 st.session_state.reveal_all, img1_bgr.shape, target_ids=target_ids),
         enabled=active, height=height, width=width,
         key=f"game_canvas_{st.session_state.round_generation}", default=None,
     )
@@ -1072,6 +1079,7 @@ with tab_game:
             found, score, outcome = score_click(
                 event, img1_bgr.shape, boxes, st.session_state.found_indices,
                 st.session_state.score, hit_points=cfg["hit_points"], miss_penalty=cfg["miss_penalty"],
+                target_ids=target_ids,
             )
             if outcome in ("found", "miss"):
                 st.session_state.found_indices = found
@@ -1109,7 +1117,7 @@ with tab_tech:
 
     st.markdown("### Quantitative Analysis")
     q1, q2, q3 = st.columns(3)
-    q1.metric("Detected Difference Regions", total_diffs)
+    q1.metric("Detected Difference Regions", len(boxes))
     q2.metric("Changed Pixel Ratio", f"{change_ratio:.2f}%")
     q3.metric("Final LAB Threshold", f"{results['final_threshold']:.2f}")
     st.caption(

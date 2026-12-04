@@ -79,4 +79,6 @@ def test_streamlit_uses_same_live_targets_at_each_difficulty(difficulty):
     app.radio[0].set_value("Choose a demonstration pair").run()
     assert not app.exception
     assert not app.button(key="arena_start_game").disabled
-    assert {metric.label: metric.value for metric in app.metric}["Found"] == "0 / 6"
+    metrics = {metric.label: metric.value for metric in app.metric}
+    assert metrics["Detected Difference Regions"] == "6"
+    assert metrics["Found"] == "0 / 5"

@@ -104,6 +104,12 @@ Run the complete suite and the real-image evaluator from the same environment:
 .\.venv\Scripts\python.exe region_processing/test_full_pipeline.py
 ```
 
+### Logical gameplay targets
+
+Separate scientific regions can correspond to one displacement. The game checks nearby regions of comparable size for similar change silhouettes and reciprocal LAB patch matches across the two panels, allowing horizontal reflection. Both appearances must match across the candidate sites substantially better than they match at the same site. The game leaves flat swaps, inconsistent matches, and ambiguous correspondences separate. An accepted pair shares one score and both sites remain clickable. The raw mask, scientific boxes, and detector settings stay unchanged.
+
+Run `python -m evaluation.gameplay_targets` to compare regions and logical targets on the annotated development set. Each logical target earns at most one true positive. Its first eligible member is matched using the existing box rule. Any distinct annotation lost to a merge stays in the false-negative count. Across the seven development pairs, the scientific results remain **42 TP, 6 FP, 3 FN, F1 0.903**. Logical targets produce **42 TP, 5 FP, 3 FN, F1 0.913**. The sole grouping is the Bird worm-head displacement. The identical control has zero regions and targets. The rule can miss displacements across very different backgrounds and cannot distinguish visually indistinguishable swaps from true motion using two still frames. No independent validation set was available.
+
 ### Optional Chrome regression
 
 With Streamlit running, install Playwright into the test environment and point the browser regression at the local game. The script checks both panels on Big Ben, Bird, Underwater, and an uploaded Dollhouse pair.
