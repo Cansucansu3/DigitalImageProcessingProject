@@ -36,16 +36,9 @@ out["cleaned_mask"]  # uint8 (H, W), 0/255
 Coordinates are Image A pixels: `x, y` is the top-left corner and the end is exclusive. This is the same
 convention as `app.py`'s hit test `bx <= x < bx + bw`. Boxes are sorted by (y, x).
 
-## Integration into the team repository (for Tuğba)
+## Active game integration
 
-1. The `region_processing/` folder sits at the repository root, next to `dip_project/` and
-   `difference_detection/`. This branch adds files only and changes no existing file.
-2. To switch the game to this module, replace `integration/gameplay.py` with `region_processing/integration_patch/gameplay.py`.
-   Only the region step changed: Cansu's lines 45-62 (5x5 close + components) are replaced by
-   `extract_regions(...)`. `gameplay_original.py` is her unchanged version, for comparison.
-   The return value keeps every key, `boxes` keeps the same format, and a `regions` key is added.
-   `close_kernel_size` now defaults to `None` (module default 11). `app.py` needs no change.
-3. Check with `python region_processing/test_full_pipeline.py`
+`app.py` calls `integration/gameplay.py`, which passes the live R166 mask and valid overlap to this module's `extract_regions`. All difficulties use the region defaults. The game receives `(x, y, width, height)` boxes in Image A coordinates, with exclusive right and bottom edges. The original proposal under `integration_patch/` remains available as historical work.
 
 ## How to run (from the repository root)
 

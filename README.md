@@ -1,7 +1,18 @@
-﻿# Naz preprocessing and Seray LAB detection
+# Visual Detective — classical Spot-the-Difference
 
-This branch adds the V2 preprocessing handoff. The published V1 artifacts and
-the earlier detector and evaluation tools remain available.
+Visual Detective is a two-image Spot-the-Difference game using classical digital image processing. It builds clickable targets from newly processed images. It uses no trained model.
+
+| Responsibility | Team member |
+| --- | --- |
+| Registration, color correction and valid overlap | Naz |
+| Fixed R166 V3 binary difference mask | Seray |
+| Region cleanup, grouping and target extraction | Sümeyra |
+| Image upload, interface and game mechanics | Cansu |
+| System integration and validation | Tuğba |
+
+**Active pipeline**: uploaded or demo PNGs → Naz’s ORB/RANSAC or ECC registration and LAB lightness correction → Seray’s R166 V3 mask → Sümeyra’s `extract_regions` → Cansu’s Streamlit game. Image A defines the coordinates at every stage.
+
+See [the technical project summary](docs/TECHNICAL_SUMMARY.md) for measured results and remaining validation limits.
 
 ## Provisional V3 R166
 
@@ -24,10 +35,9 @@ R166 detected 44 of 45 annotated development regions and left 300 unsupported
 fragments, versus 45 regions and 3,927 fragments for V2. This provisional
 release has no independent final test evidence. V1 and V2 remain available.
 
-## Run the integration
+## Historical V2 integration CLI
 
-Install `requirements.txt` in a local virtual environment, then run from
-the checkout root:
+These historical commands generate V2 results through the LAB V1 detector. For playback and final integration use the Streamlit instructions below. Run from the checkout root:
 
 ```powershell
 python -m pytest -q
@@ -73,36 +83,32 @@ The detector uses unweighted CIELAB, symmetric nearest-color matching at radius
 neither direction of the neighborhood search and are also excluded from Otsu and
 the output mask. The integration does not perform region processing.
 
-## Run the game UI
+## Install and run the final game
 
-Install `requirements.txt` in the project virtual environment, then start the
-Streamlit UI from the checkout root:
+The verified environment uses Windows and Python 3.13. From the repository root in PowerShell:
 
 ```powershell
-streamlit run app.py
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-The UI runs Naz's preprocessing and the fixed V3 R166 detector on the selected
-pair. The game uses automatically grouped connected components from the V3
-binary mask as candidate regions; it does not use manually entered boxes as
-game targets. The difficulty's minimum area only filters those generated
-candidates.
+Open the local URL printed by Streamlit. Select Easy (90 s), Medium (60 s), or Hard (45 s), then enter the arena. Choose **Choose a demonstration pair** and select Bird, Park, Big Ben, Harbor or Underwater. Alternatively upload two same-size PNGs. The game computes live targets and enables Start once it finds at least one. Click changes on Image B, which is displayed in Image A coordinates. A round supports hints, score penalties, answer reveal, restart and an automatically updating timer. Difficulty changes timing and points, with the same detected regions across modes.
 
-The full-screen winter lobby uses `static/winter-home-bg.png`; its static-file
-serving and dark palette are configured in `.streamlit/config.toml`.
+Sümeyra’s active region stage runs on the live V3 binary mask and valid overlap. It joins nearby fragments, removes noise and border slivers, and emits clickable rectangles with half-open bounds. See [Region Processing](region_processing/README.md) for its defaults. The winter lobby and visual design use the assets under `static/` and settings under `.streamlit/`.
 
-Upload two same-size PNGs to play. To retain a new pair for an unseen-data
-evaluation, use **Add this pair to the unseen test set**. The UI saves the
-original PNG bytes under `data/independent_test/pairs/<pair>/image_a.png` and
-`image_b.png`; it does not save preprocessed images. If alignment leaves
-unsupported pixels, `valid_overlap.png` is saved alongside them. Pair names
-use lowercase letters, numbers, and hyphens, and existing pair folders are
-never overwritten.
+Run the complete suite and the real-image evaluator from the same environment:
 
-Optional ground-truth boxes use zero-based inclusive `[x0, y0, x1, y1]`
-coordinates and are stored separately under
-`data/independent_test/annotations/<pair>/` in the repository's annotation
-format. They are evaluation labels only and never affect game detection.
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe region_processing/test_full_pipeline.py
+```
+
+### Save an independent evaluation sample
+
+In **Add this pair to the unseen test set**, choose a lowercase hyphenated pair name. Under `data/independent_test/pairs/<pair>/`, `image_a.png` and `image_b.png` preserve the submitted bytes. `preprocessed_a.png` and `preprocessed_b.png` are the color images used by the detector. `valid_overlap.png` is a 0/255 mask in Image A coordinates. `preprocessing.json` records the schema, shape, source checksums and both transform directions. Saved folders are never overwritten.
+
+Evaluation and annotation load this processed snapshot directly and check that the source files match it. Re-save legacy raw-only folders under a new name before independent evaluation. Optional ground-truth boxes use zero-based inclusive `[x0, y0, x1, y1]` and are stored under `data/independent_test/annotations/<pair>/`. Enter them only from independent manual review. They are never used for gameplay target generation.
 
 ## Dataset and handoff
 
