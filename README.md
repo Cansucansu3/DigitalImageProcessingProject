@@ -110,6 +110,12 @@ Separate scientific regions can correspond to one displacement. The game checks 
 
 Run `python -m evaluation.gameplay_targets` to compare regions and logical targets on the annotated development set. Each logical target earns at most one true positive. Its first eligible member is matched using the existing box rule. Any distinct annotation lost to a merge stays in the false-negative count. Across the seven development pairs, the scientific results remain **42 TP, 6 FP, 3 FN, F1 0.903**. Logical targets produce **42 TP, 5 FP, 3 FN, F1 0.913**. The sole grouping is the Bird worm-head displacement. The identical control has zero regions and targets. The rule can miss displacements across very different backgrounds and cannot distinguish visually indistinguishable swaps from true motion using two still frames. No independent validation set was available.
 
+### Advanced Processing Settings
+
+Open **Advanced Processing Settings** in the sidebar before starting a round. Set the **Morphological closing kernel size** to an odd value from 1 to 21 (default 11; 1 skips closing) or the **Minimum connected-component area** to an integer from 1 to 500 pixels (default 30). Both controls recompute the region proposals, logical game targets, and hints from the fixed R166 detector. The raw R166 mask is independent of these controls.
+
+The settings and reset button lock during a round. **Reset to defaults** restores the published region configuration. Reported masks and evaluation metrics use the default settings.
+
 ### Dimension normalization for uploaded pairs
 
 The equal-size path retains the original preprocessing and detection. For a different-size pair, the game checks the relative width-to-height discrepancy, defined as the larger aspect ratio divided by the smaller minus one. Differences above 3% are rejected with the input dimensions and a clear error. Accepted B images are fitted proportionally into A's canvas, rounded to pixels and centered. Area resampling is used for reduction and linear interpolation for enlargement. The existing ORB/ECC registration runs on the fitted canvas. Artificial padding and interpolation footprints without full source support are excluded before brightness correction, R166 and region extraction.

@@ -8,6 +8,7 @@ import json
 import hashlib
 import re
 from pathlib import Path
+from region_processing.region_processor import DEFAULT_PARAMS
 from streamlit.components.v1 import declare_component
 from integration.gameplay import decode_png, detect_game_pair, save_independent_pair
 from integration.game_interaction import feedback_markers, score_click
@@ -747,10 +748,12 @@ def parse_truth_boxes(raw_value, width, height):
 
 
 @st.cache_data(show_spinner="Running preprocessing and V3 difference detection…")
-def cached_detection(image_a_bytes, image_b_bytes):
+def cached_detection(image_a_bytes, image_b_bytes, close_kernel_size, min_fragment_area):
     image_a = decode_png(image_a_bytes)
     image_b = decode_png(image_b_bytes)
-    result = detect_game_pair(image_a, image_b)
+    result = detect_game_pair(
+        image_a, image_b, close_kernel_size=close_kernel_size, min_fragment_area=min_fragment_area,
+    )
     result["target_ids"] = gameplay_target_ids(
         result["image_a"], result["image_b"], result["binary_mask"], result["boxes"]
     )
@@ -889,10 +892,51 @@ with st.sidebar.container(key="game_upload_card"):
         image_a_bytes = file1.getvalue() if file1 is not None else None
         image_b_bytes = file2.getvalue() if file2 is not None else None
 
+has_image_pair = image_a_bytes is not None and image_b_bytes is not None
+input_signature = None
+if has_image_pair:
+    input_signature = (hashlib.sha256(image_a_bytes).hexdigest(),
+                       hashlib.sha256(image_b_bytes).hexdigest(), difficulty)
+previous_signature = st.session_state.get("round_signature")
+processing_locked = (
+    st.session_state.game_active and not st.session_state.game_over
+    and previous_signature is not None and previous_signature[:3] == input_signature
+    and seconds_remaining(cfg["time_limit"]) > 0
+    and len(st.session_state.found_indices) < st.session_state.get("round_target_count", 0)
+)
+
+
+def reset_processing_settings():
+    st.session_state.processing_kernel = DEFAULT_PARAMS["close_kernel_size"]
+    st.session_state.processing_area = DEFAULT_PARAMS["min_fragment_area"]
+
+
 with st.sidebar.container(key="game_detection_card"):
     st.markdown('<div class="game-section-label">Detection</div>', unsafe_allow_html=True)
     st.caption("V3 R166 detects changes automatically and groups them into clickable regions.")
     st.caption("Region processing uses the same settings at every difficulty.")
+    with st.expander("Advanced Processing Settings"):
+        kernel_sizes = tuple(range(1, 22, 2))
+        kernel = st.selectbox(
+            "Morphological closing kernel size", kernel_sizes,
+            index=kernel_sizes.index(DEFAULT_PARAMS["close_kernel_size"]),
+            format_func=lambda size: f"{size} × {size}",
+            key="processing_kernel", disabled=processing_locked,
+            help="Controls how far closing can join fragments. A 1 × 1 kernel skips closing.",
+        )
+        area = st.number_input(
+            "Minimum connected-component area (pixels)", min_value=1, max_value=500,
+            value=DEFAULT_PARAMS["min_fragment_area"], step=1,
+            key="processing_area", disabled=processing_locked,
+            help="Drops isolated components smaller than this number of pixels.",
+        )
+        st.button("Reset to defaults", key="reset_processing", disabled=processing_locked,
+                  on_click=reset_processing_settings)
+        st.caption("Settings are locked during the round." if processing_locked
+                   else "Adjust before starting a round. R166 detection stays fixed.")
+if processing_locked:
+    kernel, area = previous_signature[-2:]
+
 if st.sidebar.button("‹  HOME", width="content", key="game_home"):
     st.session_state.page = "start"
     st.rerun()
@@ -904,19 +948,16 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-has_image_pair = image_a_bytes is not None and image_b_bytes is not None
-round_signature = None
 if has_image_pair:
-    round_signature = (hashlib.sha256(image_a_bytes).hexdigest(),
-                       hashlib.sha256(image_b_bytes).hexdigest(), difficulty)
-    if st.session_state.get("round_signature") != round_signature:
+    round_signature = (*input_signature, kernel, area)
+    if previous_signature != round_signature:
         st.session_state.round_signature = round_signature
         reset_round(start=False)
 
 results = None
 if has_image_pair:
     try:
-        results = cached_detection(image_a_bytes, image_b_bytes)
+        results = cached_detection(image_a_bytes, image_b_bytes, kernel, area)
     except (ValueError, TypeError, OSError, cv2.error) as error:
         st.error(str(error))
     if results is not None and not results["boxes"]:
@@ -931,6 +972,7 @@ with start_game_col:
         "▶ START GAME", key="arena_start_game", width="content", type="primary",
         disabled=results is None or not results["boxes"],
     ):
+        st.session_state.round_target_count = len(set(results["target_ids"]))
         reset_round()
         st.rerun()
 with cinema_view_col:

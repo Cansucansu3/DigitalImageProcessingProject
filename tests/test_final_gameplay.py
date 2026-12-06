@@ -82,3 +82,52 @@ def test_streamlit_uses_same_live_targets_at_each_difficulty(difficulty):
     metrics = {metric.label: metric.value for metric in app.metric}
     assert metrics["Detected Difference Regions"] == "6"
     assert metrics["Found"] == "0 / 5"
+
+@pytest.mark.parametrize("kwargs", [
+    {"close_kernel_size": 4}, {"min_fragment_area": 0},
+    {"min_fragment_area": 1.5}, {"min_fragment_area": True},
+])
+def test_advanced_processing_rejects_invalid_values(kwargs):
+    image = np.zeros((20, 20, 3), dtype=np.uint8)
+    with pytest.raises(ValueError):
+        gameplay.detect_game_pair(image, image, **kwargs)
+
+
+def test_advanced_parameters_change_regions_but_not_r166():
+    raw = ROOT / "data/pairs/06-dollhouse"
+    a, b = (cv2.imread(str(raw / f"image_{side}.png")) for side in ("a", "b"))
+    default = gameplay.detect_game_pair(a, b)
+    explicit = gameplay.detect_game_pair(a, b, close_kernel_size=11, min_fragment_area=30)
+    assert default["boxes"] == explicit["boxes"]
+    assert np.array_equal(default["grouped_mask"], explicit["grouped_mask"])
+    for options, count in (({"close_kernel_size": 5}, 13), ({"min_fragment_area": 60}, 11)):
+        changed = gameplay.detect_game_pair(a, b, **options)
+        assert len(changed["boxes"]) == count
+        assert not np.array_equal(changed["grouped_mask"], default["grouped_mask"])
+        assert np.array_equal(changed["binary_mask"], default["binary_mask"])
+        assert np.array_equal(changed["difference_map"], default["difference_map"])
+
+
+def test_processing_controls_regenerate_preview_reset_and_lock():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+    app.button(key="home_start").click().run()
+    app.radio[0].set_value("Choose a demonstration pair").run()
+    kernel = lambda: app.selectbox(key="processing_kernel")
+    area = lambda: app.number_input(key="processing_area")
+    signature = lambda: app.session_state["round_signature"][-2:]
+    assert signature() == (11, 30)
+    assert kernel().options == [f"{n} \u00d7 {n}" for n in range(1, 22, 2)]
+    kernel().select(5).run()
+    assert signature() == (5, 30)
+    area().set_value(60).run()
+    assert signature() == (5, 60)
+    app.button(key="reset_processing").click().run()
+    assert signature() == (11, 30)
+    assert kernel().value == 11 and area().value == 30
+    app.button(key="arena_start_game").click().run()
+    assert kernel().disabled and area().disabled
+    assert app.button(key="reset_processing").disabled
+    reveal = next(button for button in app.button if "Reveal Answers" in button.label)
+    reveal.click().run()
+    assert not kernel().disabled and not area().disabled
+    assert not app.exception

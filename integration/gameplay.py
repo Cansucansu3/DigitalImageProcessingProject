@@ -22,6 +22,7 @@ def detect_game_pair(
     *,
     min_region_area: int | None = None,
     close_kernel_size: int | None = None,
+    min_fragment_area: int | None = None,
 ) -> dict:
     """Run the shared preprocessing and V3 detector, then group mask pixels.
 
@@ -40,6 +41,9 @@ def detect_game_pair(
     ):
         raise ValueError("close_kernel_size must be a positive odd integer")
 
+    if min_fragment_area is not None and (type(min_fragment_area) is not int or min_fragment_area < 1):
+        raise ValueError("min_fragment_area must be a positive integer")
+
     if image_a.shape == image_b.shape:
         stages = preprocess_images(image_a, image_b, filter_method=None, strict_alignment=True)
     else:
@@ -50,7 +54,11 @@ def detect_game_pair(
     analysis_a = stages.get("analysis_a", aligned_a)
     detected = detect_lab_v3(analysis_a, aligned_b, valid_overlap=valid)
 
-    overrides = {} if close_kernel_size is None else {"close_kernel_size": close_kernel_size}
+    overrides = {}
+    if close_kernel_size is not None:
+        overrides["close_kernel_size"] = close_kernel_size
+    if min_fragment_area is not None:
+        overrides["min_fragment_area"] = min_fragment_area
     regions = extract_regions(detected.binary_mask, valid, min_region_area=min_region_area, **overrides)
     return {
         "image_a": aligned_a,
