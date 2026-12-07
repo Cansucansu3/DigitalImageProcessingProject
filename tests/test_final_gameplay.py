@@ -69,10 +69,16 @@ def test_bad_uploads_are_rejected():
                                   np.zeros((21, 20, 3), np.uint8))
 
 
-@pytest.mark.parametrize("difficulty", ["easy", "mid", "hard"])
-def test_streamlit_uses_same_live_targets_at_each_difficulty(difficulty):
+@pytest.mark.parametrize(("difficulty", "name", "limit", "cost", "allowance"), [
+    ("easy", "Easy", 90, 10, 5),
+    ("mid", "Medium", 60, 20, 4),
+    ("hard", "Hard", 45, 30, 3),
+])
+def test_streamlit_difficulty_and_restart(difficulty, name, limit, cost, allowance):
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
-    app.button(key=f"home_{difficulty}").click().run()
+    mode = app.button(key=f"home_{difficulty}")
+    assert mode.label == f"{name} · {limit}s"
+    mode.click().run()
     app.button(key="home_start").click().run()
     assert not app.exception
     assert app.button(key="arena_start_game").disabled
@@ -82,6 +88,21 @@ def test_streamlit_uses_same_live_targets_at_each_difficulty(difficulty):
     metrics = {metric.label: metric.value for metric in app.metric}
     assert metrics["Detected Difference Regions"] == "6"
     assert metrics["Found"] == "0 / 5"
+    assert metrics["Time Left"] == f"{limit}s"
+    assert metrics["Rank"] == name
+
+    app.button(key="arena_start_game").click().run()
+    hint = app.button(key="request_hint")
+    assert f"Stage 1 (-{cost} pts)" in hint.label
+    hint.click().run()
+    assert app.session_state.hint_state.used == 1
+
+    app.button(key="arena_start_game").click().run()
+    assert not app.exception
+    assert app.session_state.score == 0
+    assert app.session_state.found_indices == set()
+    assert app.session_state.hint_state.used == 0
+    assert any(f"Hints remaining: {allowance}" in caption.value for caption in app.caption)
 
 @pytest.mark.parametrize("kwargs", [
     {"close_kernel_size": 4}, {"min_fragment_area": 0},

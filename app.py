@@ -143,31 +143,41 @@ def canvas_png(image):
 
 
 DIFFICULTY_SETTINGS = {
-    "🟢 Easy (90s)": {
+    "Easy": {
         "time_limit": 90,
         "hit_points": 100,
         "miss_penalty": 15,
         "hint_mode": "easy",
         "badge": "🟢 ROOKIE",
-        "tagline": "Relaxed 90s timer • Lower penalties"
     },
-    "🟡 Medium (60s)": {
+    "Medium": {
         "time_limit": 60,
         "hit_points": 150,
         "miss_penalty": 25,
         "hint_mode": "medium",
         "badge": "🟡 INVESTIGATOR",
-        "tagline": "Standard 60s timer • Balanced detective mode"
     },
-    "🔴 Hard (45s)": {
+    "Hard": {
         "time_limit": 45,
         "hit_points": 200,
         "miss_penalty": 40,
         "hint_mode": "hard",
         "badge": "🔴 FORENSIC MASTER",
-        "tagline": "Fast 45s timer • Higher stakes"
-    }
+    },
 }
+
+
+def difficulty_rules(settings):
+    policy = HINT_POLICIES[settings["hint_mode"]]
+    hint_costs = " / ".join(str(cost) for cost in policy.costs)
+    if len(policy.costs) == 2:
+        hint_costs += " / disabled"
+    return (
+        f"{settings['time_limit']}s · +{settings['hit_points']} correct · "
+        f"−{settings['miss_penalty']} incorrect · Hint stages (pts) {hint_costs} · "
+        f"{policy.allowance} requests"
+    )
+
 
 HOME_PAGE_STYLE = """
 <style>
@@ -251,8 +261,8 @@ HOME_PAGE_STYLE = """
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: clamp(76px, 6.4vw, 130px) !important;
-        min-width: clamp(76px, 6.4vw, 130px) !important;
+        width: clamp(88px, 7vw, 130px) !important;
+        min-width: clamp(88px, 7vw, 130px) !important;
         max-width: none !important;
         height: clamp(76px, 6.4vw, 130px) !important;
         min-height: clamp(76px, 6.4vw, 130px) !important;
@@ -265,9 +275,9 @@ HOME_PAGE_STYLE = """
     .st-key-home_scene .st-key-home_easy button,
     .st-key-home_scene .st-key-home_mid button,
     .st-key-home_scene .st-key-home_hard button {
-        width: clamp(76px, 6.4vw, 130px) !important;
+        width: clamp(88px, 7vw, 130px) !important;
         height: clamp(76px, 6.4vw, 130px) !important;
-        min-width: clamp(76px, 6.4vw, 130px) !important;
+        min-width: clamp(88px, 7vw, 130px) !important;
         min-height: clamp(76px, 6.4vw, 130px) !important;
         max-width: none !important;
         aspect-ratio: 1 / 1 !important;
@@ -280,7 +290,7 @@ HOME_PAGE_STYLE = """
         margin: 0 !important;
         border-radius: 50% !important;
         border: 1px solid transparent !important;
-        background: transparent !important;
+        background: rgba(6, 25, 54, .68) !important;
         color: #fff !important;
         font-family: 'Inria Serif', Georgia, serif !important;
         font-size: clamp(13px, 1.15vw, 19px) !important;
@@ -308,11 +318,11 @@ HOME_PAGE_STYLE = """
         box-shadow: 0 0 14px 4px rgba(255, 255, 255, .98),
                     0 0 42px 16px rgba(137, 227, 255, .78) !important;
     }
-    .st-key-home_scene .st-key-home_easy button:focus:not(:hover),
-    .st-key-home_scene .st-key-home_mid button:focus:not(:hover),
-    .st-key-home_scene .st-key-home_hard button:focus:not(:hover) {
-        outline: none !important;
-        box-shadow: none !important;
+    .st-key-home_scene .st-key-home_easy button:focus-visible,
+    .st-key-home_scene .st-key-home_mid button:focus-visible,
+    .st-key-home_scene .st-key-home_hard button:focus-visible {
+        outline: 2px solid #f5f7ff !important;
+        outline-offset: 3px !important;
     }
     .st-key-home_scene .st-key-home_easy button[data-testid="stBaseButton-primary"],
     .st-key-home_scene .st-key-home_mid button[data-testid="stBaseButton-primary"],
@@ -372,13 +382,35 @@ HOME_PAGE_STYLE = """
         text-shadow: 0 0 9px #fff, 0 0 26px #fff6a6, 0 0 48px #ffdb55 !important;
         box-shadow: 0 10px 26px -8px #fff4a0 !important;
     }
-    @media (max-width: 820px) {
-        .st-key-home_scene .st-key-home_start { left: 82% !important; }
+    .home-rules {
+        position: absolute;
+        z-index: 4;
+        top: 73%;
+        right: 3%;
+        width: min(24rem, 35vw);
+        margin: 0;
+        padding: .45rem .7rem;
+        border-radius: .65rem;
+        background: #07112fe6;
+        color: #f5f7ff;
+        font-size: .9rem;
+        line-height: 1.4;
+        text-align: center;
+    }
+    @media (max-width: 820px), (max-height: 540px) {
+        .home-rules { top: 74%; right: 5%; width: 90%; }
+        .st-key-home_scene .st-key-home_start { left: 50% !important; top: 87% !important; }
+        .st-key-home_scene .st-key-home_easy { left: calc(50% - 100px) !important; }
+        .st-key-home_scene .st-key-home_mid { left: 50% !important; }
+        .st-key-home_scene .st-key-home_hard { left: calc(50% + 100px) !important; }
+        .st-key-home_scene .st-key-home_easy,
+        .st-key-home_scene .st-key-home_mid,
+        .st-key-home_scene .st-key-home_hard { top: 66% !important; }
         .st-key-home_scene .st-key-home_easy,
         .st-key-home_scene .st-key-home_mid,
         .st-key-home_scene .st-key-home_hard {
-            width: 76px !important;
-            min-width: 76px !important;
+            width: 88px !important;
+            min-width: 88px !important;
             height: 76px !important;
             min-height: 76px !important;
         }
@@ -681,10 +713,11 @@ GAME_PAGE_STYLE = """
 def init_game_state():
     defaults = {
         "page": "start",
-        "selected_difficulty": "🟡 Medium (60s)",
+        "selected_difficulty": "Medium",
         "game_active": False,
         "game_over": False,
         "finished_remaining": None,
+        "time_bonus": None,
         "cinema_mode": False,
         "start_time": None,
         "score": 0,
@@ -705,6 +738,7 @@ def reset_round(start=True):
     st.session_state.game_active = start
     st.session_state.game_over = False
     st.session_state.finished_remaining = None
+    st.session_state.time_bonus = None
     st.session_state.start_time = time.monotonic() if start else None
     st.session_state.score = 0
     st.session_state.found_indices = set()
@@ -774,18 +808,16 @@ if st.session_state.page == "start":
                 '</div>',
                 unsafe_allow_html=True,
             )
-        easy = "🟢 Easy (90s)"
-        mid = "🟡 Medium (60s)"
-        hard = "🔴 Hard (45s)"
-        if st.button("EASY", key="home_easy", type="primary" if st.session_state.selected_difficulty == easy else "secondary"):
-            st.session_state.selected_difficulty = easy
-            st.rerun()
-        if st.button("MID", key="home_mid", type="primary" if st.session_state.selected_difficulty == mid else "secondary"):
-            st.session_state.selected_difficulty = mid
-            st.rerun()
-        if st.button("HARD", key="home_hard", type="primary" if st.session_state.selected_difficulty == hard else "secondary"):
-            st.session_state.selected_difficulty = hard
-            st.rerun()
+        for difficulty, key in zip(DIFFICULTY_SETTINGS, ("easy", "mid", "hard"), strict=True):
+            settings = DIFFICULTY_SETTINGS[difficulty]
+            if st.button(
+                f"{difficulty} · {settings['time_limit']}s", key=f"home_{key}",
+                type="primary" if st.session_state.selected_difficulty == difficulty else "secondary",
+            ):
+                st.session_state.selected_difficulty = difficulty
+                st.rerun()
+        selected = st.session_state.selected_difficulty
+        st.html(f'<p class="home-rules">{difficulty_rules(DIFFICULTY_SETTINGS[selected])}</p>')
         if st.button("START →", key="home_start"):
             st.session_state.page = "arena"
             st.rerun()
@@ -813,12 +845,11 @@ if st.session_state.cinema_mode:
 st.sidebar.markdown('<div class="game-sidebar-title">SPOT THE DIFFERENCE</div>', unsafe_allow_html=True)
 
 difficulty_names = list(DIFFICULTY_SETTINGS.keys())
-difficulty_labels = ["EASY", "MID", "HARD"]
 difficulty_icons = ["🎄", "🦌", "❄️"]
 with st.sidebar.container(key="game_difficulty_card"):
     rank_cols = st.columns(3, gap="small")
-    for index, (rank_col, rank_key, label, icon) in enumerate(
-        zip(rank_cols, difficulty_names, difficulty_labels, difficulty_icons)
+    for index, (rank_col, rank_key, icon) in enumerate(
+        zip(rank_cols, difficulty_names, difficulty_icons)
     ):
         with rank_col:
             if st.button(
@@ -831,7 +862,7 @@ with st.sidebar.container(key="game_difficulty_card"):
                 st.rerun()
             selected_class = " is-selected" if st.session_state.selected_difficulty == rank_key else ""
             st.markdown(
-                f'<div class="difficulty-label difficulty-label-{index}{selected_class}">{label}</div>',
+                f'<div class="difficulty-label difficulty-label-{index}{selected_class}">{rank_key}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -938,13 +969,15 @@ if processing_locked:
     kernel, area = previous_signature[-2:]
 
 if st.sidebar.button("‹  HOME", width="content", key="game_home"):
+    reset_round(start=False)
     st.session_state.page = "start"
     st.rerun()
 
 st.markdown(f"""
 <div class="hero-banner">
     <h2 style="margin:0; color:white;">Visual Detective Arena</h2>
-    <p>Find the differences hidden in the images. {cfg['badge']} · {cfg['tagline']}</p>
+    <p>Find the differences hidden in the images. {difficulty} · {cfg['badge']}</p>
+    <p>{difficulty_rules(cfg)}</p>
 </div>
 """, unsafe_allow_html=True)
 
@@ -969,7 +1002,8 @@ else:
 start_game_col, cinema_view_col, _spacer = st.columns([1.1, 1.35, 3.5])
 with start_game_col:
     if st.button(
-        "▶ START GAME", key="arena_start_game", width="content", type="primary",
+        "↻ RESTART ROUND" if st.session_state.game_active else "▶ START GAME",
+        key="arena_start_game", width="content", type="primary",
         disabled=results is None or not results["boxes"],
     ):
         st.session_state.round_target_count = len(set(results["target_ids"]))
@@ -991,7 +1025,7 @@ if image_a_bytes is None or image_b_bytes is None:
         empty_metrics[0].metric("Score", "0 pts")
         empty_metrics[1].metric("Found", "0 / —")
         empty_metrics[2].metric("Time Left", f"{cfg['time_limit']}s")
-        empty_metrics[3].metric("Rank", difficulty.split(" ")[1])
+        empty_metrics[3].metric("Rank", difficulty)
         empty_a, empty_b = st.columns(2, gap="medium")
         with empty_a:
             st.markdown('<div class="game-image-placeholder">Image A</div>', unsafe_allow_html=True)
@@ -1082,6 +1116,7 @@ with tab_game:
             key="move_hint", width="stretch",
         )
         if purchase or move:
+            hint_active = hint_active and seconds_remaining(cfg["time_limit"]) > 0
             state, score, _ = request_hint(
                 state, policy, features, found, hint_active, st.session_state.score, move=move,
             )
@@ -1104,13 +1139,11 @@ with tab_game:
         st.session_state.game_over = True
         st.session_state.reveal_all = True
 
-    if st.session_state.game_active and total_diffs > 0 and len(st.session_state.found_indices) == total_diffs and not st.session_state.game_over:
-        time_bonus = time_left * 5
-        st.session_state.score += time_bonus
-        st.session_state.finished_remaining = time_left
-        st.session_state.game_over = True
-        st.balloons()
-        st.success(f"🎉 Case Solved! All {total_diffs} differences found! Time Bonus: +{time_bonus} pts")
+    if st.session_state.time_bonus is not None:
+        st.success(
+            f"🎉 Case Solved! All {total_diffs} differences found! "
+            f"Time Bonus: +{st.session_state.time_bonus} pts"
+        )
     elif st.session_state.game_over and time_left == 0 and len(st.session_state.found_indices) < total_diffs:
         st.error(f"⏰ Time's Up! You found {len(st.session_state.found_indices)}/{total_diffs} differences. Remaining answers revealed below.")
 
@@ -1123,7 +1156,7 @@ with tab_game:
             countdown(cfg["time_limit"])
         else:
             st.metric("Time Left", f"{time_left}s")
-    m4.metric("Rank", difficulty.split(" ")[1])
+    m4.metric("Rank", difficulty)
 
     st.divider()
 
@@ -1157,6 +1190,9 @@ with tab_game:
     )
     if active and isinstance(event, dict) and isinstance(event.get("id"), str):
         if event["id"] != st.session_state.last_click:
+            click_time_left = seconds_remaining(cfg["time_limit"])
+            if click_time_left == 0:
+                st.rerun()
             st.session_state.last_click = event["id"]
             found, score, outcome = score_click(
                 event, img1_bgr.shape, boxes, st.session_state.found_indices,
@@ -1167,6 +1203,12 @@ with tab_game:
                 st.session_state.found_indices = found
                 st.session_state.score = score
                 st.session_state.wrong_click_notice = outcome == "miss"
+                if len(found) == total_diffs:
+                    st.session_state.time_bonus = click_time_left * 5
+                    st.session_state.score += st.session_state.time_bonus
+                    st.session_state.finished_remaining = click_time_left
+                    st.session_state.game_over = True
+                    st.balloons()
                 st.rerun()
 
 with tab_tech:
