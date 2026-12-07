@@ -460,62 +460,10 @@ GAME_PAGE_STYLE = """
         font: 400 1.15rem 'Inria Serif', Georgia, serif;
         margin: .1rem 0 .55rem;
     }
-    .difficulty-label {
-        margin: .12rem 0 .4rem;
-        color: #fffaf5;
-        text-align: center;
-        font: 400 clamp(13px, .9vw, 17px) 'Inria Serif', Georgia, serif;
-        text-shadow: 0 1px 5px rgba(0, 0, 0, .6);
-        transition: color .18s ease, text-shadow .18s ease, transform .18s ease;
-        transform-origin: center top;
-    }
-    .difficulty-label:hover,
-    .difficulty-label.is-selected,
-    .st-key-game_difficulty_card:has(.st-key-game_rank_0 button:hover) .difficulty-label-0,
-    .st-key-game_difficulty_card:has(.st-key-game_rank_1 button:hover) .difficulty-label-1,
-    .st-key-game_difficulty_card:has(.st-key-game_rank_2 button:hover) .difficulty-label-2 {
-        color: #fff8a6 !important;
-        text-shadow: 0 0 5px #fff7a1, 0 0 13px rgba(255, 238, 104, .95), 0 0 24px rgba(255, 219, 57, .7);
-        transform: scale(1.16);
-    }
     .st-key-game_difficulty_card { margin-top: 6vh !important; }
     .st-key-game_difficulty_card [data-testid="stHorizontalBlock"] {
         width: 67% !important;
         margin-left: .4rem !important;
-    }
-    .st-key-game_rank_0 button,
-    .st-key-game_rank_1 button,
-    .st-key-game_rank_2 button {
-        width: 56px !important;
-        min-width: 56px !important;
-        height: 56px !important;
-        min-height: 56px !important;
-        padding: 0 !important;
-        border-radius: 50% !important;
-        background: transparent !important;
-        border: 1px solid transparent !important;
-        color: transparent !important;
-        -webkit-text-fill-color: transparent !important;
-        font-size: 0 !important;
-        box-shadow: none !important;
-        outline: none !important;
-    }
-    .st-key-game_rank_0 button *,
-    .st-key-game_rank_1 button *,
-    .st-key-game_rank_2 button * {
-        color: transparent !important;
-        -webkit-text-fill-color: transparent !important;
-        font-size: 0 !important;
-    }
-    .st-key-game_rank_0 button:hover,
-    .st-key-game_rank_1 button:hover,
-    .st-key-game_rank_2 button:hover,
-    .st-key-game_rank_0 button[data-testid="stBaseButton-primary"],
-    .st-key-game_rank_1 button[data-testid="stBaseButton-primary"],
-    .st-key-game_rank_2 button[data-testid="stBaseButton-primary"] {
-        border-color: transparent !important;
-        background: transparent !important;
-        box-shadow: none !important;
     }
     .st-key-game_upload_card, .st-key-game_detection_card {
         padding: 1rem 1.25rem !important;
@@ -576,22 +524,31 @@ GAME_PAGE_STYLE = """
         border-color: rgba(255, 247, 177, .95) !important;
         box-shadow: 0 0 12px 2px rgba(255, 248, 201, .7), 0 0 26px rgba(255, 234, 134, .45) !important;
     }
-    [data-testid="stSidebar"] .st-key-game_rank_0 button,
-    [data-testid="stSidebar"] .st-key-game_rank_1 button,
-    [data-testid="stSidebar"] .st-key-game_rank_2 button,
-    [data-testid="stSidebar"] .st-key-game_rank_0 button:hover,
-    [data-testid="stSidebar"] .st-key-game_rank_1 button:hover,
-    [data-testid="stSidebar"] .st-key-game_rank_2 button:hover,
-    [data-testid="stSidebar"] .st-key-game_rank_0 button[data-testid="stBaseButton-primary"],
-    [data-testid="stSidebar"] .st-key-game_rank_1 button[data-testid="stBaseButton-primary"],
-    [data-testid="stSidebar"] .st-key-game_rank_2 button[data-testid="stBaseButton-primary"],
-    [data-testid="stSidebar"] .st-key-game_rank_0 button:focus-visible,
-    [data-testid="stSidebar"] .st-key-game_rank_1 button:focus-visible,
-    [data-testid="stSidebar"] .st-key-game_rank_2 button:focus-visible {
+    [data-testid="stSidebar"] .st-key-game_difficulty_card button {
+        min-height: 78px !important;
+        padding: 0 0 .35rem !important;
+        align-items: flex-end !important;
         border: 1px solid transparent !important;
+        border-radius: 14px !important;
         background: transparent !important;
         box-shadow: none !important;
-        outline: none !important;
+        color: #fffaf5 !important;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, .6);
+    }
+    .st-key-game_difficulty_card button p {
+        font: 400 clamp(13px, .9vw, 17px) 'Inria Serif', Georgia, serif !important;
+    }
+    [data-testid="stSidebar"] .st-key-game_difficulty_card button:hover,
+    [data-testid="stSidebar"] .st-key-game_difficulty_card button[data-testid="stBaseButton-primary"] {
+        border-color: transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #fff8a6 !important;
+        text-shadow: 0 0 5px #fff7a1, 0 0 13px rgba(255, 238, 104, .95);
+    }
+    [data-testid="stSidebar"] .st-key-game_difficulty_card button:focus-visible {
+        outline: 2px solid #fff8a6 !important;
+        outline-offset: 2px !important;
     }
     .hero-banner {
         padding: .8rem 2.1rem !important;
@@ -794,6 +751,11 @@ def cached_detection(image_a_bytes, image_b_bytes, close_kernel_size, min_fragme
     result["hint_features"] = extract_hint_features(result)
     return result
 
+def select_difficulty(difficulty):
+    st.session_state.selected_difficulty = difficulty
+    st.rerun()
+
+
 # ==========================================
 # PAGE 1: CLEAN & FUN STARTING LOBBY
 # ==========================================
@@ -814,8 +776,7 @@ if st.session_state.page == "start":
                 f"{difficulty} · {settings['time_limit']}s", key=f"home_{key}",
                 type="primary" if st.session_state.selected_difficulty == difficulty else "secondary",
             ):
-                st.session_state.selected_difficulty = difficulty
-                st.rerun()
+                select_difficulty(difficulty)
         selected = st.session_state.selected_difficulty
         st.html(f'<p class="home-rules">{difficulty_rules(DIFFICULTY_SETTINGS[selected])}</p>')
         if st.button("START →", key="home_start"):
@@ -844,30 +805,32 @@ if st.session_state.cinema_mode:
     """)
 st.sidebar.markdown('<div class="game-sidebar-title">SPOT THE DIFFERENCE</div>', unsafe_allow_html=True)
 
-difficulty_names = list(DIFFICULTY_SETTINGS.keys())
-difficulty_icons = ["🎄", "🦌", "❄️"]
-with st.sidebar.container(key="game_difficulty_card"):
-    rank_cols = st.columns(3, gap="small")
-    for index, (rank_col, rank_key, icon) in enumerate(
-        zip(rank_cols, difficulty_names, difficulty_icons)
-    ):
-        with rank_col:
-            if st.button(
-                icon,
-                key=f"game_rank_{index}",
-                type="primary" if st.session_state.selected_difficulty == rank_key else "secondary",
-                width="stretch",
-            ):
-                st.session_state.selected_difficulty = rank_key
-                st.rerun()
-            selected_class = " is-selected" if st.session_state.selected_difficulty == rank_key else ""
-            st.markdown(
-                f'<div class="difficulty-label difficulty-label-{index}{selected_class}">{rank_key}</div>',
-                unsafe_allow_html=True,
-            )
+@st.dialog("Switch difficulty?", dismissible=False)
+def confirm_difficulty_switch(difficulty):
+    st.write(f"Switch to {difficulty} and reset the current round?")
+    cancel, confirm = st.columns(2)
+    if cancel.button("Keep playing", width="stretch"):
+        st.rerun()
+    if confirm.button(f"Switch to {difficulty}", type="primary", width="stretch"):
+        select_difficulty(difficulty)
+
 
 difficulty = st.session_state.selected_difficulty
 cfg = DIFFICULTY_SETTINGS[difficulty]
+with st.sidebar.container(key="game_difficulty_card"):
+    rank_cols = st.columns(3, gap="small")
+    for index, (rank_col, rank) in enumerate(zip(rank_cols, DIFFICULTY_SETTINGS, strict=True)):
+        selected = difficulty == rank
+        clicked = rank_col.button(
+            rank, key=f"game_rank_{index}", type="primary" if selected else "secondary",
+            width="stretch",
+        )
+        if clicked and not selected:
+            if (st.session_state.game_active and not st.session_state.game_over
+                    and seconds_remaining(cfg["time_limit"]) > 0):
+                confirm_difficulty_switch(rank)
+            else:
+                select_difficulty(rank)
 
 project_root = Path(__file__).resolve().parent
 test_pairs_root = project_root / "data" / "independent_test" / "pairs"

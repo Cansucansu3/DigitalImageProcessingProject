@@ -104,6 +104,29 @@ def test_streamlit_difficulty_and_restart(difficulty, name, limit, cost, allowan
     assert app.session_state.hint_state.used == 0
     assert any(f"Hints remaining: {allowance}" in caption.value for caption in app.caption)
 
+def test_sidebar_difficulty_switch_keeps_pair_and_processing_settings():
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20).run()
+    app.button(key="home_start").click().run()
+    app.radio[0].set_value("Choose a demonstration pair").run()
+    pair = app.selectbox[0].value
+    app.selectbox(key="processing_kernel").set_value(5).run()
+    app.number_input(key="processing_area").set_value(45).run()
+    regions = next(metric.value for metric in app.metric if metric.label == "Detected Difference Regions")
+
+    for index, name, limit in ((2, "Hard", 45), (0, "Easy", 90), (1, "Medium", 60)):
+        app.button(key=f"game_rank_{index}").click().run()
+        assert not app.exception
+        assert not app.get("dialog")
+        assert app.button(key=f"game_rank_{index}").proto.type == "primary"
+        assert app.selectbox[0].value == pair
+        assert app.selectbox(key="processing_kernel").value == 5
+        assert app.number_input(key="processing_area").value == 45
+        metrics = {metric.label: metric.value for metric in app.metric}
+        assert metrics["Rank"] == name
+        assert metrics["Time Left"] == f"{limit}s"
+        assert metrics["Detected Difference Regions"] == regions
+
+
 @pytest.mark.parametrize("kwargs", [
     {"close_kernel_size": 4}, {"min_fragment_area": 0},
     {"min_fragment_area": 1.5}, {"min_fragment_area": True},
